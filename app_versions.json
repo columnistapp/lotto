@@ -28,14 +28,14 @@
   },
   "ads": {
     "android_gms": {
-      "enabled": true,
+      "enabled": false,
       "test": [],
       "live": ["0.96.0"]
     },
     "ios": {
       "enabled": true,
       "test": [],
-      "live": ["0.96.0"]
+      "live": []
     },
     "android_hms": {
       "enabled": false,
