@@ -2,45 +2,45 @@
   "schema_version": 1,
   "updates": {
     "ios": {
-      "version": "0.86.0",
-      "mandatory": false
+      "version": "0.96.0",
+      "mandatory": true
     },
     "macos": {
-      "version": "0.86.0",
-      "mandatory": false
+      "version": "0.96.0",
+      "mandatory": true
     },
     "android_gms": {
-      "version": "0.86.0",
-      "mandatory": false
+      "version": "0.96.0",
+      "mandatory": true
     },
     "android_hms": {
-      "version": "0.86.0",
-      "mandatory": false
+      "version": "0.96.0",
+      "mandatory": true
     },
     "harmonyos": {
-      "version": "0.86.0",
+      "version": "0.96.0",
       "mandatory": false
     },
     "windows": {
-      "version": "0.86.0",
-      "mandatory": false
+      "version": "0.96.0",
+      "mandatory": true
     }
   },
   "ads": {
     "android_gms": {
-      "enabled": false,
+      "enabled": true,
       "test": [],
-      "live": []
+      "live": ["0.96.0"]
     },
     "ios": {
       "enabled": true,
       "test": [],
-      "live": []
+      "live": ["0.96.0"]
     },
     "android_hms": {
       "enabled": false,
       "test": [],
-      "live": []
+      "live": ["0.96.0"]
     },
     "harmonyos": {
       "enabled": false,
