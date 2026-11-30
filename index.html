@@ -3,59 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101522">
-<meta name="robots" content="index,follow">
-<title>Columnist: Lotto Analytics AI</title>
+<meta name="theme-color" content="#07111f">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>Columnist: Lotto Analytics AI — Advanced Analysis, AI &amp; Simulation</title>
+<meta name="description" content="Explore historical lottery data, advanced analysis, AI-assisted insights and simulations with Columnist: Lotto Analytics AI.">
+<link rel="canonical" href="https://columnistapp.github.io/lotto/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://columnistapp.github.io/lotto/">
+<meta property="og:title" content="Columnist: Lotto Analytics AI">
+<meta property="og:description" content="Advanced Analysis • AI • Simulation">
+<meta property="og:image" content="https://columnistapp.github.io/lotto/app/og-image-english-exact.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Columnist: Lotto Analytics AI">
+<meta name="twitter:image" content="https://columnistapp.github.io/lotto/app/og-image-english-exact.jpg">
 <style>
-:root{color-scheme:dark;--bg:#101522;--panel:#192132;--text:#eef2fb;--muted:#aab5c8;--line:#303b50;--accent:#9ab2ff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at top,#1c2940 0%,var(--bg) 55%);color:var(--text);line-height:1.65}
-main{max-width:760px;margin:7vh auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:0 20px 60px #0005}
-
-h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.12;letter-spacing:-.04em;margin:.5rem 0 1rem}
-p{color:var(--muted)}.documents{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
-a.doc{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:20px;background:#202b40;transition:border-color .15s,transform .15s}
-a.doc:hover{transform:translateY(-2px);border-color:var(--accent)}a.doc strong{display:block;font-size:1.05rem;margin-bottom:6px}a.doc span{color:var(--muted);font-size:.92rem}
-a.doc.disabled{opacity:.72;cursor:default}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:root{color-scheme:dark;--bg:#07111f;--text:#f3f8ff;--muted:#b0c0d2;--line:#29425a;--cyan:#20d8ed;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#13304c 0%,var(--bg) 55%);line-height:1.6}a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+header{border-bottom:1px solid #29425a88;background:#07111f99}.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.wordmark{font-weight:800;letter-spacing:-.03em;font-size:1.25rem}.wordmark span{color:var(--cyan)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:.87rem;color:var(--muted)}nav a:hover,.legal a:hover{color:var(--cyan)}.languages{display:flex;gap:3px;border:1px solid var(--line);border-radius:9px;padding:3px}.languages a{padding:3px 8px;border-radius:6px;font-size:.76rem;font-weight:700}.languages a[aria-current="true"]{background:#1c3a50;color:var(--cyan)}
+main{padding-block:38px 48px}.hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:clamp(24px,4vw,48px);padding:clamp(24px,4vw,44px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#132940,#0d1a2a 72%);box-shadow:0 22px 70px #0005}.brand{display:block;width:100%;height:auto;border-radius:16px}.eyebrow{font-size:.76rem;letter-spacing:.12em;color:var(--cyan);font-weight:750;margin:0 0 13px}h1{font-size:clamp(2rem,4.5vw,3.15rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 14px}.tagline{color:var(--cyan);font-weight:750;font-size:clamp(1rem,2vw,1.15rem);margin:0 0 14px}.lead{color:var(--muted);margin:0 0 24px;font-size:1rem}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:10px;font-weight:750;background:var(--cyan);color:#06151f;border:1px solid var(--cyan);text-align:center}.btn:hover{background:#80eff9}.btn.secondary{background:transparent;color:var(--text);border-color:#435c75}.btn.secondary:hover{border-color:var(--cyan)}
+section{margin-top:40px;scroll-margin-top:24px}h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 10px}.intro{color:var(--muted);margin:0 0 20px}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature,.doc{border:1px solid var(--line);border-radius:15px;background:#0e1d2e;padding:22px}.feature svg{display:block;width:29px;height:29px;margin-bottom:15px;color:var(--cyan);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.feature h3{font-size:1.06rem;margin:0 0 8px}.feature p,.doc span{font-size:.92rem;color:var(--muted);margin:0}
+.platforms{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.platforms span{padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:.88rem}.platform-panel{padding:24px;border:1px solid var(--line);border-radius:17px;background:#0d1c2c}.platform-panel p{color:var(--muted);margin:0}.documents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.doc{display:block}.doc strong{display:block;font-size:1.05rem;margin-bottom:6px}.doc:hover{border-color:var(--cyan)}.notice{border-left:2px solid #466780;padding:0 0 0 14px;color:var(--muted);font-size:.85rem;margin-top:25px}
+footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--muted);font-size:.83rem}.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.legal{display:flex;gap:16px;flex-wrap:wrap}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.brand{max-width:640px;margin-inline:auto}.features{grid-template-columns:1fr}.top{flex-wrap:wrap;padding-block:12px;gap:8px}nav{gap:12px}}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}main{padding-block:20px 32px}.hero{padding:18px;border-radius:18px}.documents{grid-template-columns:1fr}.actions .btn{width:100%}nav{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-<h1>Columnist: Lotto Analytics AI</h1>
-<div class="documents">
-<a class="doc" id="termsLink" href="./terms/"><strong id="termsTitle">Terms of Use</strong><span id="termsDescription">Terms and limitation of liability</span></a>
-<a class="doc" id="privacyLink" href="./privacy/"><strong id="privacyTitle">Privacy Policy</strong><span id="privacyDescription">How information is used and service-provider links</span></a>
-</div>
+<header><div class="wrap top"><a class="wordmark" href="./" aria-label="Columnist home">Columnist<span>.</span></a><nav aria-label="Main navigation" id="navigation"><a id="navFeatures" href="#features">Features</a><a id="navPlatforms" href="#platforms">Platforms</a><a id="navLegal" href="#legal">Legal</a><div class="languages" aria-label="Language"><a href="?lang=en" id="langEn" lang="en">EN</a><a href="?lang=tr" id="langTr" lang="tr">TR</a></div></nav></div></header>
+<main class="wrap">
+<div class="hero"><img class="brand" src="./app/og-image-english-exact.jpg" width="1200" height="630" alt="Columnist — Advanced Analysis, AI and Simulation" fetchpriority="high"><div><p id="eyebrow" class="eyebrow">DATA-DRIVEN LOTTERY ANALYTICS</p><h1>Columnist: Lotto Analytics AI</h1><p id="tagline" class="tagline">Advanced Analysis • AI • Simulation</p><p id="lead" class="lead">Explore historical draw data, examine statistical patterns and use AI-assisted analysis and simulations in one application.</p><div class="actions"><a id="storeLink" href="./app/" class="btn">Official app stores →</a><a id="learnLink" href="#features" class="btn secondary">Explore features</a></div></div></div>
+<section id="features" aria-labelledby="featuresTitle"><h2 id="featuresTitle">Explore data from a different perspective</h2><p id="featuresIntro" class="intro">Tools for exploring historical lottery data and testing analytical approaches.</p><div class="features"><article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-5M12 17V7M17 17V4"/></svg><h3 id="analysisTitle">Advanced analysis</h3><p id="analysisText">Examine historical draws and statistical patterns through analytical tools.</p></article><article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg><h3 id="aiTitle">AI-assisted analysis</h3><p id="aiText">Explore and interpret analytical results using AI-assisted tools.</p></article><article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 7-9M14 6h5v5M3 21h18"/></svg><h3 id="simTitle">Historical simulations</h3><p id="simText">Explore analytical scenarios using historical draw data.</p></article></div><p id="notice" class="notice">Columnist is an analysis tool, not a betting service. Lottery draws are random; historical results and AI analysis do not guarantee future outcomes.</p></section>
+<section id="platforms" aria-labelledby="platformsTitle"><h2 id="platformsTitle">Choose your platform</h2><div class="platform-panel"><p id="platformsText">Visit our official store page to check current availability and find the appropriate store for your device.</p><div class="platforms"><span>iOS</span><span>macOS</span><span>Android</span><span>Huawei Android</span><span>Windows</span><span>HarmonyOS</span></div><a id="platformLink" href="./app/" class="btn">View store availability →</a></div></section>
+<section id="legal" aria-labelledby="legalTitle"><h2 id="legalTitle">Legal information &amp; privacy</h2><div class="documents"><a class="doc" id="termsLink" href="./terms/"><strong id="termsTitle">Terms of Use</strong><span id="termsDescription">Terms and limitation of liability</span></a><a class="doc" id="privacyLink" href="./privacy/"><strong id="privacyTitle">Privacy Policy</strong><span id="privacyDescription">Data use and service-provider links</span></a></div></section>
 </main>
+<footer><div class="wrap footer-row"><span>© 2026 Columnist: Lotto Analytics AI</span><div class="legal"><a id="footerTerms" href="./terms/">Terms of Use</a><a id="footerPrivacy" href="./privacy/">Privacy Policy</a><a id="contactLink" href="mailto:columnist.app@gmail.com">Privacy contact</a></div></div></footer>
 <script>
 (function(){
+"use strict";
 const requested=new URLSearchParams(window.location.search).get("lang");
-const browserPrefs=[
-  ...(Array.isArray(navigator.languages)?navigator.languages:[]),
-  navigator.language,
-  (Intl.DateTimeFormat().resolvedOptions()||{}).locale
-].filter(Boolean);
+const browserPrefs=[...(Array.isArray(navigator.languages)?navigator.languages:[]),navigator.language,(Intl.DateTimeFormat().resolvedOptions()||{}).locale].filter(Boolean);
+const normalize=value=>String(value||"").toLowerCase().split(/[-_]/)[0];
 const supported=["tr","en"];
-const preferred=requested&&supported.includes(requested.toLowerCase())
-  ? requested.toLowerCase()
-  : browserPrefs.map(value=>String(value).toLowerCase().split(/[-_]/)[0]).find(code=>supported.includes(code))||"en";
+const preferred=supported.includes(normalize(requested))?normalize(requested):browserPrefs.map(normalize).find(code=>supported.includes(code))||"en";
 const tr=preferred==="tr";
-const lang=preferred;
 document.documentElement.lang=tr?"tr-TR":"en";
-document.title="Columnist: Lotto Analytics AI";
-const text=tr?{
-terms:"Kullanım Şartları",termsDescription:"Kullanım koşulları ve sorumluluk sınırları",
-privacy:"Gizlilik Politikası",privacyDescription:"Verilerin kullanımı ve hizmet sağlayıcı bağlantıları",termsPath:tr?"./terms/?lang=tr-tr":"./terms/?lang=en-us",privacyPath:tr?"./privacy/?lang=tr-tr":"./privacy/?lang=en-us"
-}:{
-terms:"Terms of Use",termsDescription:"Terms and limitation of liability",
-privacy:"Privacy Policy",privacyDescription:"Data use and service-provider links",termsPath:"./terms/",privacyPath:"./privacy/"
+document.getElementById(tr?"langTr":"langEn").setAttribute("aria-current","true");
+const langPath=tr?"tr-tr":"en-us";
+["termsLink","footerTerms"].forEach(id=>document.getElementById(id).href="./terms/?lang="+langPath);
+["privacyLink","footerPrivacy"].forEach(id=>document.getElementById(id).href="./privacy/?lang="+langPath);
+if(tr){
+const strings={
+  "navFeatures": "Özellikler",
+  "navPlatforms": "Platformlar",
+  "navLegal": "Yasal bilgiler",
+  "eyebrow": "VERİ ODAKLI LOTO ANALİZİ",
+  "tagline": "Gelişmiş Analiz • Yapay Zekâ • Simülasyon",
+  "lead": "Geçmiş çekiliş verilerini keşfedin, istatistiksel örüntüleri inceleyin; yapay zekâ destekli analiz ve simülasyon araçlarını tek uygulamada kullanın.",
+  "storeLink": "Resmî uygulama mağazaları →",
+  "learnLink": "Özellikleri keşfet",
+  "featuresTitle": "Verilere farklı bir açıdan bakın",
+  "featuresIntro": "Geçmiş loto verilerini incelemek ve analitik yaklaşımları test etmek için geliştirilmiş araçlar.",
+  "analysisTitle": "Gelişmiş analiz",
+  "analysisText": "Analiz araçlarıyla geçmiş çekilişleri ve istatistiksel örüntüleri inceleyin.",
+  "aiTitle": "Yapay zekâ destekli analiz",
+  "aiText": "Analiz sonuçlarını keşfetmek ve yorumlamak için yapay zekâ destekli araçlardan yararlanın.",
+  "simTitle": "Geçmiş veri simülasyonları",
+  "simText": "Geçmiş çekiliş verilerini kullanarak analitik senaryoları inceleyin.",
+  "notice": "Columnist bir analiz aracıdır, bahis hizmeti değildir. Loto çekilişleri rastlantısaldır; geçmiş sonuçlar ve yapay zekâ analizleri gelecekteki sonuçları garanti etmez.",
+  "platformsTitle": "Platformunuzu seçin",
+  "platformsText": "Güncel platform erişilebilirliğini kontrol etmek ve cihazınıza uygun mağazayı bulmak için resmî mağaza sayfamızı ziyaret edin.",
+  "platformLink": "Mağaza durumlarını görüntüle →",
+  "legalTitle": "Yasal bilgiler ve gizlilik",
+  "termsTitle": "Kullanım Şartları",
+  "termsDescription": "Kullanım koşulları ve sorumluluk sınırları",
+  "privacyTitle": "Gizlilik Politikası",
+  "privacyDescription": "Verilerin kullanımı ve hizmet sağlayıcı bağlantıları",
+  "footerTerms": "Kullanım Şartları",
+  "footerPrivacy": "Gizlilik Politikası",
+  "contactLink": "Gizlilik iletişimi"
 };
-document.getElementById("termsTitle").textContent=text.terms;
-document.getElementById("termsDescription").textContent=text.termsDescription;
-document.getElementById("privacyTitle").textContent=text.privacy;
-document.getElementById("privacyDescription").textContent=text.privacyDescription;
-document.getElementById("privacyLink").href=text.privacyPath;
-document.getElementById("termsLink").href=text.termsPath;
+Object.keys(strings).forEach(id=>document.getElementById(id).textContent=strings[id]);
+document.getElementById("navigation").setAttribute("aria-label","Ana menü");
+}
 })();
 </script>
 </body>
