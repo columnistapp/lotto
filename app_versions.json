@@ -33,7 +33,7 @@
       "live": ["0.96.0"]
     },
     "ios": {
-      "enabled": true,
+      "enabled": false,
       "test": [],
       "live": ["0.96.0"]
     },
