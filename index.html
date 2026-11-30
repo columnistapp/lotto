@@ -23,26 +23,48 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#13304c 0%,var(--bg) 55%);line-height:1.6}a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 header{border-bottom:1px solid #29425a88;background:#07111f99}.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.wordmark{font-weight:800;letter-spacing:-.03em;font-size:1.25rem}.wordmark span{color:var(--cyan)}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:.87rem;color:var(--muted)}nav a:hover,.legal a:hover{color:var(--cyan)}.languages{display:flex;gap:3px;border:1px solid var(--line);border-radius:9px;padding:3px}.languages a{padding:3px 8px;border-radius:6px;font-size:.76rem;font-weight:700}.languages a[aria-current="true"]{background:#1c3a50;color:var(--cyan)}
+.wordmark{display:inline-flex;align-items:center;gap:9px}.wordmark span{margin-left:-9px}.header-logo{display:block;width:42px;height:42px;border-radius:9px}.language-picker select{font:inherit;color:var(--text);background:#102238;border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:120px;cursor:pointer}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.legal a:hover{color:var(--cyan)}
 main{padding-block:38px 48px}.hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:clamp(24px,4vw,48px);padding:clamp(24px,4vw,44px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#132940,#0d1a2a 72%);box-shadow:0 22px 70px #0005}.brand{display:block;width:100%;height:auto;border-radius:16px}.eyebrow{font-size:.76rem;letter-spacing:.12em;color:var(--cyan);font-weight:750;margin:0 0 13px}h1{font-size:clamp(2rem,4.5vw,3.15rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 14px}.tagline{color:var(--cyan);font-weight:750;font-size:clamp(1rem,2vw,1.15rem);margin:0 0 14px}.lead{color:var(--muted);margin:0 0 24px;font-size:1rem}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:10px;font-weight:750;background:var(--cyan);color:#06151f;border:1px solid var(--cyan);text-align:center}.btn:hover{background:#80eff9}.btn.secondary{background:transparent;color:var(--text);border-color:#435c75}.btn.secondary:hover{border-color:var(--cyan)}
-section{margin-top:40px;scroll-margin-top:24px}h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 10px}.intro{color:var(--muted);margin:0 0 20px}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature,.doc{border:1px solid var(--line);border-radius:15px;background:#0e1d2e;padding:22px}.feature svg{display:block;width:29px;height:29px;margin-bottom:15px;color:var(--cyan);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.feature h3{font-size:1.06rem;margin:0 0 8px}.feature p,.doc span{font-size:.92rem;color:var(--muted);margin:0}
-.platforms{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.platforms span{padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:.88rem}.platform-panel{padding:24px;border:1px solid var(--line);border-radius:17px;background:#0d1c2c}.platform-panel p{color:var(--muted);margin:0}.documents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.doc{display:block}.doc strong{display:block;font-size:1.05rem;margin-bottom:6px}.doc:hover{border-color:var(--cyan)}.notice{border-left:2px solid #466780;padding:0 0 0 14px;color:var(--muted);font-size:.85rem;margin-top:25px}
+section{margin-top:40px;scroll-margin-top:24px}h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 10px}.intro{color:var(--muted);margin:0 0 20px}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature{border:1px solid var(--line);border-radius:15px;background:#0e1d2e;padding:22px}.feature svg{display:block;width:29px;height:29px;margin-bottom:15px;color:var(--cyan);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.feature h3{font-size:1.06rem;margin:0 0 8px}.feature p{font-size:.92rem;color:var(--muted);margin:0}
+.platform-panel{padding:24px;border:1px solid var(--line);border-radius:17px;background:#0d1c2c}.platform-panel p{color:var(--muted);margin:0}
+    .stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:22px}
+    .store{display:flex;align-items:center;justify-content:flex-start;gap:13px;min-height:68px;padding:12px 15px;border:1px solid #365270;border-radius:13px;background:#142b43;color:var(--text);font-weight:650;text-decoration:none;text-align:left;transition:background .15s,border-color .15s,opacity .15s}
+    a.store:hover{background:#1a3958;border-color:var(--cyan)}
+    .store-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center}
+    .store-icon svg{display:block;width:100%;height:100%}
+    .store-name{flex:1;line-height:1.25}
+    .store-status{flex:0 0 auto;padding:4px 7px;border:1px solid #43536a;border-radius:7px;color:#91a2b6;font-size:.68rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+    .store.is-disabled{background:#101d2c;border-color:#24364b;color:#74859a;opacity:.58;cursor:not-allowed;filter:saturate(.25)}
+    .store.is-disabled .store-icon{filter:grayscale(1)}
+    .store.is-disabled{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:13px;row-gap:3px}
+    .store.is-disabled .store-icon{grid-row:1/span 2;align-self:center}
+    .store.is-disabled .store-status{grid-column:2;justify-self:start;white-space:normal;text-align:center}
+
+.stores{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}.store{min-width:0}.store-name{overflow-wrap:anywhere}
+.notice{border-left:2px solid #466780;padding:0 0 0 14px;color:var(--muted);font-size:.85rem;margin-top:25px}
 footer{border-top:1px solid var(--line);padding-block:20px 28px;color:var(--muted);font-size:.83rem}.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.legal{display:flex;gap:16px;flex-wrap:wrap}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-@media(max-width:800px){.hero{grid-template-columns:1fr}.brand{max-width:640px;margin-inline:auto}.features{grid-template-columns:1fr}.top{flex-wrap:wrap;padding-block:12px;gap:8px}nav{gap:12px}}
-@media(max-width:480px){.wrap{width:calc(100% - 28px)}main{padding-block:20px 32px}.hero{padding:18px;border-radius:18px}.documents{grid-template-columns:1fr}.actions .btn{width:100%}nav{font-size:.8rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.brand{max-width:640px;margin-inline:auto}.features{grid-template-columns:1fr}.top{padding-block:12px;gap:8px}.stores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{width:calc(100% - 28px)}main{padding-block:20px 32px}.hero{padding:18px;border-radius:18px}.platform-panel{padding:16px}.stores{grid-template-columns:1fr}.actions .btn{width:100%}.header-logo{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.store{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap top"><a class="wordmark" href="./" aria-label="Columnist home">Columnist<span>.</span></a><nav aria-label="Main navigation" id="navigation"><a id="navFeatures" href="#features">Features</a><a id="navPlatforms" href="#platforms">Platforms</a><a id="navLegal" href="#legal">Legal</a><div class="languages" aria-label="Language"><a href="?lang=en" id="langEn" lang="en">EN</a><a href="?lang=tr" id="langTr" lang="tr">TR</a></div></nav></div></header>
+<header><div class="wrap top"><a class="wordmark" href="./" aria-label="Columnist home"><img src="data:image/webp;base64,UklGRp4EAABXRUJQVlA4IJIEAAAwFQCdASowADAAPoE2k0alIyGhMdzIAKAQCWwAnTKEc0SBKj1ao2EI/bO+Y3oQ/4X0quoA9AD9jvTY/bH4Iv3X9KDMAOy3vT8BPnw/L/Q8IO0xuhHFv59/veMztreMGhM+oB/vfaT7L/ov2Bf5L/WP932F/2w9kX9bF9ZBL8GPXnqNb/lJtA08/HVnt2pvrVBGVW0sf8IPPJ3lK5amp0mK/fJ0b00mHcHcQEuw0mwtu7AAAP75J3T6xvbdAdY2Oc3raxME9R53METUog8AENTlTttkfrcnejJDyD53KbL/w3iWUxk/zo/7+6YaofdpfFVQ2+zn0jLYS3TGJxq69voCG4D02Don3bKn854j5ZLNeAN7dEW9Bh29+ntF6vuwD4bfmFPyEJnIJDy4V5+Ahy9fB/ADpOQ1mQifjZfeF0ER4/fXFXRkbQcicMlKLK5NOM2qOhZe8eGq1Wqo+n/Hyihi0HIle4c2iiy/O43MBiyO7arB4YXdCm7zlXwmUV5C6dwpdt6NZE9UdD2ZG/+PDfDlfj6s+BlHf/B3DGFtCUsTUveOhaItizbvy5V9W//flab3J57gfz6awxzVVmi+krVQA906u/KG9c0/hTNBjNnjwMohDd9GH/GLx/Vv+tgAgueVv7kxWwxk7T6Lac1joSgStfW4ceWpXCMz7f/t3kKD0LNTMzBHa9nr6BPqfbrttZHm+H+MSmxfCfPYhR6zftnaHqOag/jo/9Of+XPHSUeyYCtWRknWJTT9+FRPy6AL41pH2AF/RMLYiZ1lXWNdGppYxmuLwoDZtRX+8uFBBJHtdgJEuXQQGledpRQ35WopQn+SX6ZbTR3zxEn4fPDdeN+5yKXphlNbsjQNi/sgChy50nH35VXh/+XP/iQ298CnC+UBfxEHc94R5drvIAn4ejQa9iiktYRn0m3VnogJxqvUb1XnRrmbaRoLE9aci5DeZ7HUFW/dni1m+8lirAYff+0cD6RCk5DsaHbkLhbeJ690vv0rs3DqreCXa32wKdkVYHhlo02KDKAyliBu6zfGe+jgaqX39IIspmKb2wDbqKXi4LfqaEsdCLEK/ThIGPZXOO7jYxyfVMJjyvpz+mpS7VPJNjyjNRNKXF1Vctqlbgny/7MszJxucPGs6QxfWFTwZ8H5k8fz8k6t4j8nJjn//hqZmcp39KOfG/7chkyX/lx9cJqKF2Dc9f6JvrP6wvZBSi/Nu2mwbICrFZU8IpTc7/FFiVaUciaX8bA3YcPsc5FA7Jlf4g4p7+kxW7kc6dSNgIanvSu8JUNOCg/H9aBlp/3dSQfhOGtxL3f7vagXavZWxMrHR3jvnOODVbd1FhPm/rPuwwHmGJcURHzKbHyuGTYR9iwCXVDmkVHqz78JA8zU05I2QHjoqtUMki8UjRCCmqu3gah24bzkJgNj9GUlQ967fPBspQ4r7W+BR7SZxO/ibpd2TkqtYri1aA+rN5Rx8imCJDp3HFvvxah/t/nNrOTV9XAKFuHr24s6fAoV5AvmZvcOfzMiptfrDFkDwHVAAgQhaAfvqBiJIodW3i7rtXPRAAA=" width="48" height="48" alt="" class="header-logo">Columnist<span>.</span></a><div class="language-picker"><label id="languageLabel" for="languageSelect" class="sr-only">Language</label><select id="languageSelect"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select></div></div></header>
 <main class="wrap">
-<div class="hero"><img class="brand" src="./app/og-image-english-exact.jpg" width="1200" height="630" alt="Columnist — Advanced Analysis, AI and Simulation" fetchpriority="high"><div><p id="eyebrow" class="eyebrow">DATA-DRIVEN LOTTERY ANALYTICS</p><h1>Columnist: Lotto Analytics AI</h1><p id="tagline" class="tagline">Advanced Analysis • AI • Simulation</p><p id="lead" class="lead">Explore historical draw data, examine statistical patterns and use AI-assisted analysis and simulations in one application.</p><div class="actions"><a id="storeLink" href="./app/" class="btn">Official app stores →</a><a id="learnLink" href="#features" class="btn secondary">Explore features</a></div></div></div>
+<div class="hero"><img class="brand" src="./app/og-image-english-exact.jpg" width="1200" height="630" alt="Columnist — Advanced Analysis, AI and Simulation" fetchpriority="high"><div><p id="eyebrow" class="eyebrow">DATA-DRIVEN LOTTERY ANALYTICS</p><h1>Columnist: Lotto Analytics AI</h1><p id="tagline" class="tagline">Advanced Analysis • AI • Simulation</p><p id="lead" class="lead">Explore historical draw data, examine statistical patterns and use AI-assisted analysis and simulations in one application.</p><div class="actions"><a id="storeLink" href="#platforms" class="btn">Official app stores →</a><a id="learnLink" href="#features" class="btn secondary">Explore features</a></div></div></div>
 <section id="features" aria-labelledby="featuresTitle"><h2 id="featuresTitle">Explore data from a different perspective</h2><p id="featuresIntro" class="intro">Tools for exploring historical lottery data and testing analytical approaches.</p><div class="features"><article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 17v-5M12 17V7M17 17V4"/></svg><h3 id="analysisTitle">Advanced analysis</h3><p id="analysisText">Examine historical draws and statistical patterns through analytical tools.</p></article><article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg><h3 id="aiTitle">AI-assisted analysis</h3><p id="aiText">Explore and interpret analytical results using AI-assisted tools.</p></article><article class="feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 7-9M14 6h5v5M3 21h18"/></svg><h3 id="simTitle">Historical simulations</h3><p id="simText">Explore analytical scenarios using historical draw data.</p></article></div><p id="notice" class="notice">Columnist is an analysis tool, not a betting service. Lottery draws are random; historical results and AI analysis do not guarantee future outcomes.</p></section>
-<section id="platforms" aria-labelledby="platformsTitle"><h2 id="platformsTitle">Choose your platform</h2><div class="platform-panel"><p id="platformsText">Visit our official store page to check current availability and find the appropriate store for your device.</p><div class="platforms"><span>iOS</span><span>macOS</span><span>Android</span><span>Huawei Android</span><span>Windows</span><span>HarmonyOS</span></div><a id="platformLink" href="./app/" class="btn">View store availability →</a></div></section>
-<section id="legal" aria-labelledby="legalTitle"><h2 id="legalTitle">Legal information &amp; privacy</h2><div class="documents"><a class="doc" id="termsLink" href="./terms/"><strong id="termsTitle">Terms of Use</strong><span id="termsDescription">Terms and limitation of liability</span></a><a class="doc" id="privacyLink" href="./privacy/"><strong id="privacyTitle">Privacy Policy</strong><span id="privacyDescription">Data use and service-provider links</span></a></div></section>
+<section id="platforms" aria-labelledby="platformsTitle"><h2 id="platformsTitle">Choose your platform</h2><div class="platform-panel"><p id="platformsText">Choose an available official app store for your device.</p><nav class="stores" id="stores" aria-label="Official app stores">
+    <div class="store is-disabled" data-store="ios" aria-disabled="true"><span class="store-name">Apple App Store for iOS</span></div>
+    <div class="store is-disabled" data-store="macos" aria-disabled="true"><span class="store-name">Apple App Store for macOS</span></div>
+    <div class="store is-disabled" data-store="android" aria-disabled="true"><span class="store-name">Google Play</span></div>
+    <div class="store is-disabled" data-store="huawei" aria-disabled="true"><span class="store-name">Huawei AppGallery for Android</span></div>
+    <div class="store is-disabled" data-store="windows" aria-disabled="true"><span class="store-name">Microsoft Store</span></div>
+    <div class="store is-disabled" data-store="harmony" aria-disabled="true"><span class="store-name">Huawei AppGallery for HarmonyOS</span></div>
+  </nav></div></section>
 </main>
-<footer><div class="wrap footer-row"><span>© 2026 Columnist: Lotto Analytics AI</span><div class="legal"><a id="footerTerms" href="./terms/">Terms of Use</a><a id="footerPrivacy" href="./privacy/">Privacy Policy</a><a id="contactLink" href="mailto:columnist.app@gmail.com">Privacy contact</a></div></div></footer>
+<footer><div class="wrap footer-row"><span>© 2026 Columnist: Lotto Analytics AI</span><div class="legal"><a id="footerTerms" href="./terms/">Terms of Use</a><a id="footerPrivacy" href="./privacy/">Privacy Policy</a><a id="contactLink" href="mailto:columnist.app@gmail.com">Contact Us</a><a id="accountDeletionLink" href="./users/">Account deletion</a></div></div></footer>
+<script src="./app/store-config.js"></script>
 <script>
 (function(){
 "use strict";
@@ -53,15 +75,18 @@ const supported=["tr","en"];
 const preferred=supported.includes(normalize(requested))?normalize(requested):browserPrefs.map(normalize).find(code=>supported.includes(code))||"en";
 const tr=preferred==="tr";
 document.documentElement.lang=tr?"tr-TR":"en";
-document.getElementById(tr?"langTr":"langEn").setAttribute("aria-current","true");
+const languageSelect=document.getElementById("languageSelect");
+languageSelect.value=preferred;
+languageSelect.addEventListener("change",function(){
+  const url=new URL(window.location.href);
+  url.searchParams.set("lang",languageSelect.value);
+  window.location.href=url.toString();
+});
 const langPath=tr?"tr-tr":"en-us";
-["termsLink","footerTerms"].forEach(id=>document.getElementById(id).href="./terms/?lang="+langPath);
-["privacyLink","footerPrivacy"].forEach(id=>document.getElementById(id).href="./privacy/?lang="+langPath);
+["footerTerms"].forEach(id=>document.getElementById(id).href="./terms/?lang="+langPath);
+["footerPrivacy"].forEach(id=>document.getElementById(id).href="./privacy/?lang="+langPath);
 if(tr){
 const strings={
-  "navFeatures": "Özellikler",
-  "navPlatforms": "Platformlar",
-  "navLegal": "Yasal bilgiler",
   "eyebrow": "VERİ ODAKLI LOTO ANALİZİ",
   "tagline": "Gelişmiş Analiz • Yapay Zekâ • Simülasyon",
   "lead": "Geçmiş çekiliş verilerini keşfedin, istatistiksel örüntüleri inceleyin; yapay zekâ destekli analiz ve simülasyon araçlarını tek uygulamada kullanın.",
@@ -77,20 +102,54 @@ const strings={
   "simText": "Geçmiş çekiliş verilerini kullanarak analitik senaryoları inceleyin.",
   "notice": "Columnist bir analiz aracıdır, bahis hizmeti değildir. Loto çekilişleri rastlantısaldır; geçmiş sonuçlar ve yapay zekâ analizleri gelecekteki sonuçları garanti etmez.",
   "platformsTitle": "Platformunuzu seçin",
-  "platformsText": "Güncel platform erişilebilirliğini kontrol etmek ve cihazınıza uygun mağazayı bulmak için resmî mağaza sayfamızı ziyaret edin.",
-  "platformLink": "Mağaza durumlarını görüntüle →",
-  "legalTitle": "Yasal bilgiler ve gizlilik",
-  "termsTitle": "Kullanım Şartları",
-  "termsDescription": "Kullanım koşulları ve sorumluluk sınırları",
-  "privacyTitle": "Gizlilik Politikası",
-  "privacyDescription": "Verilerin kullanımı ve hizmet sağlayıcı bağlantıları",
+  "platformsText": "Cihazınıza uygun, aktif resmî uygulama mağazasını seçin.",
   "footerTerms": "Kullanım Şartları",
   "footerPrivacy": "Gizlilik Politikası",
-  "contactLink": "Gizlilik iletişimi"
+  "contactLink": "Bize Ulaşın",
+  "languageLabel": "Dil",
+  "accountDeletionLink": "Hesap Silme"
 };
 Object.keys(strings).forEach(id=>document.getElementById(id).textContent=strings[id]);
-document.getElementById("navigation").setAttribute("aria-label","Ana menü");
+document.getElementById("stores").setAttribute("aria-label","Resmî uygulama mağazaları");
 }
+  var defaults={ios:false,macos:false,android:false,huawei:false,windows:false,harmony:false};
+  var config=window.COLUMNIST_STORE_CONFIG||defaults;
+  // Current AppGallery brand glyph from the Simple Icons catalogue.
+  var appGalleryIcon='<svg viewBox="0 0 24 24" role="img" aria-label="AppGallery"><path fill="#FF0000" d="M6.734 0C1.804 0 0 1.803 0 6.733v10.535C0 22.198 1.803 24 6.734 24h10.529C22.193 24 24 22.197 24 17.268V6.733C24 1.803 22.197 0 17.266 0zM8 4h.565A3.439 3.439 0 0 0 12 7.435 3.439 3.439 0 0 0 15.435 4H16c0 2.206-1.794 4-4 4S8 6.206 8 4zm6.468 8h.52l.713 2.16.696-2.158h.66l-1.092 3.14h-.532l-.714-2.063-.714 2.063h-.528l-1.095-3.14h.678l.694 2.158zm6.236 0h.629v3.138h-.629zM2.666 12h.638v1.267h1.439V12h.637v3.142h-.637v-1.276h-1.44v1.276h-.637zm5.668 0h.637v1.772c0 .9-.496 1.417-1.36 1.417-.856 0-1.347-.507-1.347-1.39v-1.797H6.9v1.775c0 .524.255.805.719.805.46 0 .714-.273.714-.784zm2.344 0h.563l1.378 3.14h-.668l-.282-.654H10.23l-.286.654h-.651zm6.893.002h2.312v.572H18.2v.643h1.16v.573H18.2v.777h1.744v.573H17.57zm-6.623.793-.48 1.124h.964z"/></svg>';
+  var icons={
+    ios:'<svg viewBox="0 0 384 512" role="img" aria-label="Apple"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-27-47.2-41.9-84.8-44.8-35.6-2.8-74.6 20.8-88.9 20.8-15.1 0-49.7-19.8-76.8-19.8C62.3 141 4 184.4 4 273.2c0 26.2 4.8 53.2 14.4 81 12.9 36.7 59.4 126.6 107.8 125.1 25.4-.6 43.3-18.1 76.3-18.1 32 0 48.6 18.1 76.9 18.1 48.8-.7 90.8-82.4 103.1-119.2-65.5-30.9-63.8-89.5-63.8-91.4zM261.5 104.8c27.4-32.5 24.9-62.2 24.1-72.8-24.2 1.4-52.2 16.5-68.1 35-17.5 19.8-27.8 44.3-25.6 72 26.2 2 50.1-11.4 69.6-34.2z"/></svg>',
+    android:'<svg viewBox="0 0 48 48" role="img" aria-label="Google Play"><path fill="#34A853" d="M5.2 4.2c-.8.8-1.2 1.8-1.2 3.2v33.2c0 1.4.4 2.5 1.2 3.2L24 24 5.2 4.2z"/><path fill="#4285F4" d="M5.2 43.8c1.1 1 2.8 1.1 4.6.1L31 32.2 24 24 5.2 43.8z"/><path fill="#FBBC04" d="M42.3 20.1 33.7 15 24 24l9.7 8 8.6-5.1c3.1-1.8 3.1-5 0-6.8z"/><path fill="#EA4335" d="M9.8 4.1c-1.8-1-3.5-.9-4.6.1L24 24l9.7-9L9.8 4.1z"/></svg>',
+    huawei:appGalleryIcon,
+    harmony:appGalleryIcon,
+    windows:'<svg viewBox="0 0 48 48" role="img" aria-label="Microsoft"><path fill="#F35325" d="M4 7 21 4.5v17H4z"/><path fill="#81BC06" d="M24 4.1 44 1v20.5H24z"/><path fill="#05A6F0" d="M4 24h17v17L4 38.5z"/><path fill="#FFBA08" d="M24 24h20v20.5L24 41z"/></svg>'
+  };
+  var stores=[
+    {id:"ios",href:"https://apps.apple.com/app/id6826434377",en:"Apple App Store for iOS",tr:"Apple App Store for iOS",icon:icons.ios},
+    {id:"macos",href:"https://apps.apple.com/app/id6826434377",en:"Apple App Store for macOS",tr:"Apple App Store for macOS",icon:icons.ios},
+    {id:"android",href:"https://play.google.com/store/apps/details?id=com.columnist.lottoanalyticsai",en:"Google Play",tr:"Google Play",icon:icons.android},
+    {id:"huawei",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai",en:"Huawei AppGallery for Android",tr:"Huawei AppGallery for Android",icon:icons.huawei},
+    {id:"windows",href:"https://apps.microsoft.com/detail/9NXHVVZXZLC4",en:"Microsoft Store",tr:"Microsoft Store",icon:icons.windows},
+    {id:"harmony",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai.next",en:"Huawei AppGallery for HarmonyOS",tr:"Huawei AppGallery for HarmonyOS",icon:icons.harmony,statusEn:"Collecting interest",statusTr:"Talep Toplama"}
+  ];  var nav=document.getElementById("stores");
+  nav.innerHTML="";
+  stores.forEach(function(store){
+    var enabled=config[store.id]===true;
+    var card=document.createElement(enabled?"a":"div");
+    card.className="store"+(enabled?"":" is-disabled");
+    card.setAttribute("data-store",store.id);
+    if(enabled){
+      card.href=store.href;
+    }else{
+      card.setAttribute("aria-disabled","true");
+      card.title=store.id==="harmony"?(tr?"HarmonyOS sürümüne yönelik talep değerlendiriliyor":"Interest in a HarmonyOS version is being assessed"):(tr?"Bu mağaza henüz etkin değil":"This store is not active yet");
+    }
+    card.innerHTML='<span class="store-icon">'+store.icon+'</span>'+
+      '<span class="store-name">'+(tr?store.tr:store.en)+'</span>'+
+      (enabled?'':'<span class="store-status">'+(tr?(store.statusTr||"Yakında"):(store.statusEn||"Coming soon"))+'</span>');
+    nav.appendChild(card);
+  });
+
+
 })();
 </script>
 </body>
