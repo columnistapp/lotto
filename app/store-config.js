@@ -6,10 +6,10 @@
  * When a store is ready, change only its value from false to true.
  */
 window.COLUMNIST_STORE_CONFIG = Object.freeze({
-  ios: false,
-  macos: false,
-  android: false,
-  huawei: false,
-  windows: false,
-  harmony: false
+  ios: true,
+  macos: true,
+  android: true,
+  huawei: true,
+  windows: true,
+  harmony: true
 });
