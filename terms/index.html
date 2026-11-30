@@ -79,34 +79,12 @@ body > nav select{max-width:100%;padding:.45rem .7rem;border:1px solid var(--lin
 <h2>13. Contact</h2>
 <p>Developer: Halil Acar</p><p>Email: <a href="mailto:columnist.app@gmail.com">columnist.app@gmail.com</a></p>
 <p>Address: Şeker Mahallesi, 1429 Sokak, 18/7, Etimesgut - 06820, Türkiye (TR)</p>
+<script src="../app/site-languages.js"></script>
 <script>
 (function () {
-  const requested = new URLSearchParams(window.location.search).get("lang");
-  const browserPrefs = [
-    ...(Array.isArray(navigator.languages) ? navigator.languages : []),
-    navigator.language,
-    (Intl.DateTimeFormat().resolvedOptions() || {}).locale
-  ].filter(Boolean);
   const supported = ["tr-tr", "en-us", "de-de", "it-it", "ja-jp", "pt-br", "es-es", "ar", "ko-kr", "zh-hans", "th", "fr-fr", "vi", "pl", "nl-nl", "el-gr", "ru-ru", "id", "hi-in", "sv-se", "no-no", "da-dk", "cs-cz", "fi-fi", "zh-hant"];
   const files = {"tr-tr":"tr-TR.html", "en-us":"en.html", "de-de":"de-DE.html", "it-it":"it-IT.html", "ja-jp":"ja-JP.html", "pt-br":"pt-BR.html", "es-es":"es-ES.html", "ar":"ar.html", "ko-kr":"ko-KR.html", "zh-hans":"zh-Hans.html", "th":"th.html", "fr-fr":"fr-FR.html", "vi":"vi.html", "pl":"pl.html", "nl-nl":"nl-NL.html", "el-gr":"el-GR.html", "ru-ru":"ru-RU.html", "id":"id.html", "hi-in":"hi-IN.html", "sv-se":"sv-SE.html", "no-no":"no-NO.html", "da-dk":"da-DK.html", "cs-cz":"cs-CZ.html", "fi-fi":"fi-FI.html", "zh-hant":"zh-Hant.html"};
-  const baseMap = {
-    tr:"tr-tr", en:"en-us", de:"de-de", it:"it-it", ja:"ja-jp", pt:"pt-br",
-    es:"es-es", ar:"ar", ko:"ko-kr", th:"th", fr:"fr-fr", vi:"vi",
-    pl:"pl", nl:"nl-nl", el:"el-gr", ru:"ru-ru", id:"id", hi:"hi-in",
-    sv:"sv-se", no:"no-no", da:"da-dk", cs:"cs-cz", fi:"fi-fi"
-  };
-  function normalize(value) {
-    const code = String(value || "").toLowerCase().replace(/_/g, "-");
-    if (code === "zh-hant" || code.startsWith("zh-hant-") || ["zh-tw","zh-hk","zh-mo"].includes(code)) return "zh-hant";
-    if (code === "zh-hans" || code.startsWith("zh-hans-") || ["zh-cn","zh-sg"].includes(code)) return "zh-hans";
-    if (supported.includes(code)) return code;
-    const base = code.split("-")[0];
-    return baseMap[base] || "";
-  }
-  let language = normalize(requested);
-  if (!language) {
-    language = browserPrefs.map(normalize).find(code => supported.includes(code)) || "en-us";
-  }
+  const language = window.ColumnistLocale.resolve();
   const file = files[language];
   if (file) {
     fetch("./" + file, { cache: "no-cache" })

@@ -137,5 +137,18 @@ footer{padding:14px 4px;color:#8da8bd;font-size:12px}
 </div>
 <footer>100 sample draws · Number range 1–36 · Six numbers per draw</footer>
 </main>
+<script src="../../app/site-languages.js"></script>
+<script src="../translations.js"></script>
+<script>
+(function(){
+const locale=window.ColumnistLocale,code=locale.resolve(),t=window.ColumnistTutorialText[code];
+locale.apply(code);document.title=t[4];
+document.querySelector("h1").textContent=t[4];
+document.querySelector("header p").textContent=t[5];
+document.querySelector("header .note").textContent=t[6];
+document.querySelector("table").setAttribute("aria-label",t[4]);
+document.querySelectorAll("thead th").forEach((el,i)=>el.textContent=i===0?t[7]:t[8]+" "+i);
+})();
+</script>
 </body>
 </html>

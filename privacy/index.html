@@ -127,31 +127,12 @@ body > nav select{max-width:100%;padding:.45rem .7rem;border:1px solid var(--lin
 
 <h2>8. Changes to this Policy</h2>
 <p><strong>8.1.</strong> This Policy may be updated when the Application’s features, data-processing activities, service providers or applicable laws change. Material changes will be communicated through an appropriate method; renewed consent may be obtained if a new processing activity requires it.</p>
+<script src="../app/site-languages.js"></script>
 <script>
 (function () {
-  const requested = new URLSearchParams(window.location.search).get("lang");
-  const browserPrefs = [
-    ...(Array.isArray(navigator.languages) ? navigator.languages : []),
-    navigator.language,
-    (Intl.DateTimeFormat().resolvedOptions() || {}).locale
-  ].filter(Boolean);
   const supported = ["tr-tr", "en-us", "de-de", "fr-fr", "es-es", "ar", "cs-cz", "da-dk", "el-gr", "fi-fi", "hi-in", "id", "it-it", "ja-jp", "ko-kr", "nl-nl", "no-no", "pl", "pt-br", "ru-ru", "sv-se", "th", "vi", "zh-hans", "zh-hant"];
   const files = {"tr-tr":"tr-TR.html", "en-us":"en.html", "de-de":"de-DE.html", "fr-fr":"fr-FR.html", "es-es":"es-ES.html", "ar":"ar.html", "cs-cz":"cs-CZ.html", "da-dk":"da-DK.html", "el-gr":"el-GR.html", "fi-fi":"fi-FI.html", "hi-in":"hi-IN.html", "id":"id.html", "it-it":"it-IT.html", "ja-jp":"ja-JP.html", "ko-kr":"ko-KR.html", "nl-nl":"nl-NL.html", "no-no":"no-NO.html", "pl":"pl.html", "pt-br":"pt-BR.html", "ru-ru":"ru-RU.html", "sv-se":"sv-SE.html", "th":"th.html", "vi":"vi.html", "zh-hans":"zh-Hans.html", "zh-hant":"zh-Hant.html"};
-  function normalize(value) {
-    const code = String(value || "").toLowerCase().replace(/_/g, "-");
-    if (code === "tr") return "tr-tr";
-    if (code === "en") return "en-us";
-    return code;
-  }
-  let language = normalize(requested);
-  if (!supported.includes(language)) {
-    const normalizedPrefs = browserPrefs.map(normalize);
-    language = normalizedPrefs.find(code => supported.includes(code)) || "";
-    if (!language) {
-      const bases = normalizedPrefs.map(code => code.split("-")[0]);
-      language = bases.map(base => supported.find(code => code === base || code.startsWith(base + "-"))).find(Boolean) || "en-us";
-    }
-  }
+  const language = window.ColumnistLocale.resolve();
   const file = files[language];
   if (file) {
     fetch("./" + file, { cache: "no-cache" })

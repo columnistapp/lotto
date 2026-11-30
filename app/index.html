@@ -63,15 +63,20 @@
   </nav>
 </main>
 
+<script src="./site-languages.js"></script>
+<script src="./home-translations.js"></script>
 <script src="./store-config.js"></script>
 <script>
 (function(){
   "use strict";
   var ua=String(navigator.userAgent||"");
   var lower=ua.toLowerCase();
-  var lang=(navigator.language||"en").toLowerCase();
-  var tr=lang==="tr"||lang.indexOf("tr-")===0;
-  document.documentElement.lang=tr?"tr-TR":"en";
+  var lang=window.ColumnistLocale.resolve();
+  var tr=lang==="tr-tr";
+  var strings=window.ColumnistHomeText[lang];
+  window.ColumnistLocale.apply(lang);
+  document.getElementById("tagline").textContent=strings[2]+" • AI • "+strings[6];
+  document.getElementById("stores").setAttribute("aria-label",strings[38]);
 
   var defaults={ios:false,macos:false,android:false,huawei:false,windows:false,harmony:false};
   var config=window.COLUMNIST_STORE_CONFIG||defaults;
@@ -102,11 +107,11 @@
       card.href=store.href;
     }else{
       card.setAttribute("aria-disabled","true");
-      card.title=store.id==="harmony"?(tr?"HarmonyOS sürümüne yönelik talep değerlendiriliyor":"Interest in a HarmonyOS version is being assessed"):(tr?"Bu mağaza henüz etkin değil":"This store is not active yet");
+      card.title=store.id==="harmony"?strings[37]:strings[36];
     }
     card.innerHTML='<span class="store-icon">'+store.icon+'</span>'+
       '<span class="store-name">'+(tr?store.tr:store.en)+'</span>'+
-      (enabled?'':'<span class="store-status">'+(tr?(store.statusTr||"Yakında"):(store.statusEn||"Coming soon"))+'</span>');
+      (enabled?'':'<span class="store-status">'+(store.id==="harmony"?strings[35]:strings[34])+'</span>');
     nav.appendChild(card);
   });
 
