@@ -40,7 +40,9 @@
     .store-status{flex:0 0 auto;padding:4px 7px;border:1px solid #43536a;border-radius:7px;color:#91a2b6;font-size:.68rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
     .store.is-disabled{background:#101d2c;border-color:#24364b;color:#74859a;opacity:.58;cursor:not-allowed;filter:saturate(.25)}
     .store.is-disabled .store-icon{filter:grayscale(1)}
-    .store[data-store="harmony"]{grid-column:1/-1}
+    .store.is-disabled{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:13px;row-gap:3px}
+    .store.is-disabled .store-icon{grid-row:1/span 2;align-self:center}
+    .store.is-disabled .store-status{grid-column:2;justify-self:start;white-space:normal;text-align:center}
     :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
     @media(max-width:520px){body{padding:16px 12px}main{padding:22px 16px}.stores{grid-template-columns:1fr}.store{min-height:64px}}
     @media(prefers-reduced-motion:reduce){.store{transition:none}}
@@ -52,11 +54,12 @@
   <h1 id="heading">Columnist: Lotto Analytics AI</h1>
   <p class="tagline" id="tagline">Advanced Analysis • AI • Simulation</p>
   <nav class="stores" id="stores" aria-label="Official app stores">
-    <div class="store" data-store="ios" aria-disabled="true"><span class="store-name">Apple App Store</span></div>
+    <div class="store" data-store="ios" aria-disabled="true"><span class="store-name">Apple App Store for iOS</span></div>
+    <div class="store" data-store="macos" aria-disabled="true"><span class="store-name">Apple App Store for macOS</span></div>
     <div class="store" data-store="android" aria-disabled="true"><span class="store-name">Google Play</span></div>
-    <div class="store" data-store="huawei" aria-disabled="true"><span class="store-name">Huawei AppGallery</span></div>
-    <div class="store" data-store="harmony" aria-disabled="true"><span class="store-name">AppGallery • HarmonyOS NEXT</span></div>
+    <div class="store" data-store="huawei" aria-disabled="true"><span class="store-name">Huawei AppGallery for Android</span></div>
     <div class="store" data-store="windows" aria-disabled="true"><span class="store-name">Microsoft Store</span></div>
+    <div class="store" data-store="harmony" aria-disabled="true"><span class="store-name">Huawei AppGallery for HarmonyOS</span></div>
   </nav>
 </main>
 
@@ -70,7 +73,7 @@
   var tr=lang==="tr"||lang.indexOf("tr-")===0;
   document.documentElement.lang=tr?"tr-TR":"en";
 
-  var defaults={ios:true,android:true,huawei:true,harmony:false,windows:false};
+  var defaults={ios:false,macos:false,android:false,huawei:false,windows:false,harmony:false};
   var config=window.COLUMNIST_STORE_CONFIG||defaults;
   // Current AppGallery brand glyph from the Simple Icons catalogue.
   var appGalleryIcon='<svg viewBox="0 0 24 24" role="img" aria-label="AppGallery"><path fill="#FF0000" d="M6.734 0C1.804 0 0 1.803 0 6.733v10.535C0 22.198 1.803 24 6.734 24h10.529C22.193 24 24 22.197 24 17.268V6.733C24 1.803 22.197 0 17.266 0zM8 4h.565A3.439 3.439 0 0 0 12 7.435 3.439 3.439 0 0 0 15.435 4H16c0 2.206-1.794 4-4 4S8 6.206 8 4zm6.468 8h.52l.713 2.16.696-2.158h.66l-1.092 3.14h-.532l-.714-2.063-.714 2.063h-.528l-1.095-3.14h.678l.694 2.158zm6.236 0h.629v3.138h-.629zM2.666 12h.638v1.267h1.439V12h.637v3.142h-.637v-1.276h-1.44v1.276h-.637zm5.668 0h.637v1.772c0 .9-.496 1.417-1.36 1.417-.856 0-1.347-.507-1.347-1.39v-1.797H6.9v1.775c0 .524.255.805.719.805.46 0 .714-.273.714-.784zm2.344 0h.563l1.378 3.14h-.668l-.282-.654H10.23l-.286.654h-.651zm6.893.002h2.312v.572H18.2v.643h1.16v.573H18.2v.777h1.744v.573H17.57zm-6.623.793-.48 1.124h.964z"/></svg>';
@@ -82,11 +85,12 @@
     windows:'<svg viewBox="0 0 48 48" role="img" aria-label="Microsoft"><path fill="#F35325" d="M4 7 21 4.5v17H4z"/><path fill="#81BC06" d="M24 4.1 44 1v20.5H24z"/><path fill="#05A6F0" d="M4 24h17v17L4 38.5z"/><path fill="#FFBA08" d="M24 24h20v20.5L24 41z"/></svg>'
   };
   var stores=[
-    {id:"ios",href:"https://apps.apple.com/app/id6826434377",en:"Apple App Store",tr:"Apple App Store",icon:icons.ios},
+    {id:"ios",href:"https://apps.apple.com/app/id6826434377",en:"Apple App Store for iOS",tr:"Apple App Store for iOS",icon:icons.ios},
+    {id:"macos",href:"https://apps.apple.com/app/id6826434377",en:"Apple App Store for macOS",tr:"Apple App Store for macOS",icon:icons.ios},
     {id:"android",href:"https://play.google.com/store/apps/details?id=com.columnist.lottoanalyticsai",en:"Google Play",tr:"Google Play",icon:icons.android},
-    {id:"huawei",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai",en:"Huawei AppGallery",tr:"Huawei AppGallery",icon:icons.huawei},
+    {id:"huawei",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai",en:"Huawei AppGallery for Android",tr:"Huawei AppGallery for Android",icon:icons.huawei},
     {id:"windows",href:"https://apps.microsoft.com/detail/9NXHVVZXZLC4",en:"Microsoft Store",tr:"Microsoft Store",icon:icons.windows},
-    {id:"harmony",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai.next",en:"AppGallery • HarmonyOS NEXT",tr:"AppGallery • HarmonyOS NEXT",icon:icons.harmony}
+    {id:"harmony",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai.next",en:"Huawei AppGallery for HarmonyOS",tr:"Huawei AppGallery for HarmonyOS",icon:icons.harmony,statusEn:"Collecting interest",statusTr:"Talep Toplama"}
   ];  var nav=document.getElementById("stores");
   nav.innerHTML="";
   stores.forEach(function(store){
@@ -98,11 +102,11 @@
       card.href=store.href;
     }else{
       card.setAttribute("aria-disabled","true");
-      card.title=tr?"Bu mağaza henüz etkin değil":"This store is not active yet";
+      card.title=store.id==="harmony"?(tr?"HarmonyOS sürümüne yönelik talep değerlendiriliyor":"Interest in a HarmonyOS version is being assessed"):(tr?"Bu mağaza henüz etkin değil":"This store is not active yet");
     }
     card.innerHTML='<span class="store-icon">'+store.icon+'</span>'+
       '<span class="store-name">'+(tr?store.tr:store.en)+'</span>'+
-      (enabled?'':'<span class="store-status">'+(tr?"Yakında":"Coming soon")+'</span>');
+      (enabled?'':'<span class="store-status">'+(tr?(store.statusTr||"Yakında"):(store.statusEn||"Coming soon"))+'</span>');
     nav.appendChild(card);
   });
 
@@ -115,7 +119,7 @@
   }else if(/windows nt/i.test(ua)){
     detectedStore="windows";
   }else if(/macintosh|mac os x/i.test(ua)){
-    detectedStore="ios";
+    detectedStore="macos";
   }else if(/android/i.test(ua)){
     detectedStore=/huawei|honor|huaweibrowser/i.test(ua)?"huawei":"android";
   }
