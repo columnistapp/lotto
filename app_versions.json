@@ -33,9 +33,9 @@
       "live": ["0.96.0"]
     },
     "ios": {
-      "enabled": false,
+      "enabled": true,
       "test": [],
-      "live": ["0.96.0"]
+      "live": []
     },
     "android_hms": {
       "enabled": false,
