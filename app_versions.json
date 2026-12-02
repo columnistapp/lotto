@@ -28,9 +28,9 @@
   },
   "ads": {
     "android_gms": {
-      "enabled": false,
+      "enabled": true,
       "test": [],
-      "live": ["0.96.0"]
+      "live": []
     },
     "ios": {
       "enabled": true,
@@ -38,9 +38,9 @@
       "live": ["0.98.0"]
     },
     "android_hms": {
-      "enabled": false,
+      "enabled": true,
       "test": [],
-      "live": ["0.96.0"]
+      "live": []
     },
     "harmonyos": {
       "enabled": false,
