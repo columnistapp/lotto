@@ -64,6 +64,6 @@
     "android_gms": true,
     "android_hms": true,
     "harmonyos": true,
-    "windows": true
+    "windows": false
   }
 }
