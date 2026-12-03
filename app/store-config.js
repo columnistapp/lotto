@@ -13,3 +13,9 @@ window.COLUMNIST_STORE_CONFIG = Object.freeze({
   windows: false,
   harmony: false
 });
+
+/* Inactive stores whose publication plans are on hold. Active stores take precedence. */
+window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
+  huawei: true,
+  harmony: true
+});
