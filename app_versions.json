@@ -30,7 +30,7 @@
     "android_gms": {
       "enabled": true,
       "test": [],
-      "live": []
+      "live": ["0.99.0"]
     },
     "ios": {
       "enabled": true,
@@ -40,7 +40,7 @@
     "android_hms": {
       "enabled": true,
       "test": [],
-      "live": []
+      "live": ["0.99.0"]
     },
     "harmonyos": {
       "enabled": false,
