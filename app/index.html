@@ -102,7 +102,7 @@
   stores.forEach(function(store){
     var enabled=config[store.id]===true;
     var paused=!enabled&&onHold[store.id]===true;
-    var pausedLabel=strings[39]||"Publication on hold";
+    var pausedLabel=strings[39]||"Plans on hold";
     var card=document.createElement(enabled?"a":"div");
     card.className="store"+(enabled?"":" is-disabled");
     card.setAttribute("data-store",store.id);
