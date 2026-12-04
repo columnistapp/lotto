@@ -8,7 +8,7 @@
 window.COLUMNIST_STORE_CONFIG = Object.freeze({
   ios: false,
   macos: false,
-  android: false,
+  android: true,
   huawei: false,
   windows: false,
   harmony: false
