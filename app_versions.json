@@ -19,7 +19,7 @@
     },
     "harmonyos": {
       "version": "1.0.0",
-      "mandatory": false
+      "mandatory": true
     },
     "windows": {
       "version": "1.0.0",
