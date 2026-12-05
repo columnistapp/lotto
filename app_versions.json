@@ -10,19 +10,19 @@
       "mandatory": true
     },
     "android_gms": {
-      "version": "0.96.0",
+      "version": "1.0.0",
       "mandatory": true
     },
     "android_hms": {
-      "version": "0.96.0",
+      "version": "1.0.0",
       "mandatory": true
     },
     "harmonyos": {
-      "version": "0.96.0",
+      "version": "1.0.0",
       "mandatory": false
     },
     "windows": {
-      "version": "0.96.0",
+      "version": "1.0.0",
       "mandatory": true
     }
   },
