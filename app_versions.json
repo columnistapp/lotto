@@ -30,9 +30,7 @@
     "android_gms": {
       "enabled": true,
       "test": [],
-      "live": [
-        "1.0.0"
-      ]
+      "live": ["1.0.0"]
     },
     "android_hms": {
       "enabled": true,
@@ -42,9 +40,7 @@
     "ios": {
       "enabled": true,
       "test": [],
-      "live": [
-        "1.0.0"
-      ]
+      "live": ["1.0.0"]
     },
     "macos": {
       "enabled": false,
