@@ -1,14 +1,6 @@
 {
   "schema_version": 1,
   "updates": {
-    "ios": {
-      "version": "0.96.0",
-      "mandatory": true
-    },
-    "macos": {
-      "version": "0.96.0",
-      "mandatory": true
-    },
     "android_gms": {
       "version": "1.0.0",
       "mandatory": true
@@ -17,11 +9,19 @@
       "version": "1.0.0",
       "mandatory": true
     },
-    "harmonyos": {
-      "version": "1.0.0",
+    "ios": {
+      "version": "0.96.0",
+      "mandatory": true
+    },
+    "macos": {
+      "version": "0.96.0",
       "mandatory": true
     },
     "windows": {
+      "version": "1.0.0",
+      "mandatory": true
+    },
+    "harmonyos": {
       "version": "1.0.0",
       "mandatory": true
     }
@@ -30,22 +30,21 @@
     "android_gms": {
       "enabled": true,
       "test": [],
-      "live": ["1.0.0"]
-    },
-    "ios": {
-      "enabled": true,
-      "test": [],
-      "live": ["1.0.0"]
+      "live": [
+        "1.0.0"
+      ]
     },
     "android_hms": {
       "enabled": true,
       "test": [],
       "live": []
     },
-    "harmonyos": {
-      "enabled": false,
+    "ios": {
+      "enabled": true,
       "test": [],
-      "live": []
+      "live": [
+        "1.0.0"
+      ]
     },
     "macos": {
       "enabled": false,
@@ -56,14 +55,19 @@
       "enabled": false,
       "test": [],
       "live": []
+    },
+    "harmonyos": {
+      "enabled": false,
+      "test": [],
+      "live": []
     }
   },
   "store": {
-    "ios": true,
-    "macos": true,
     "android_gms": true,
     "android_hms": true,
-    "harmonyos": true,
-    "windows": false
+    "ios": true,
+    "macos": true,
+    "windows": false,
+    "harmonyos": true
   }
 }
