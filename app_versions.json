@@ -18,7 +18,7 @@
       "mandatory": true
     },
     "windows": {
-      "version": "1.0.0",
+      "version": "0.96.0",
       "mandatory": false
     },
     "harmonyos": {
