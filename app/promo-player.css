@@ -15,8 +15,11 @@ html.cp-modal-open{overflow:hidden}
 #columnist-promo .cp-close{background:#0007;flex:none}
 #columnist-promo .cp-center{position:absolute;inset:0;margin:auto;z-index:2;width:66px;height:66px;background:#0b1422b5;backdrop-filter:blur(8px);border:1px solid #ffffff45}
 #columnist-promo .cp-center svg{width:30px;height:30px}
-#columnist-promo .cp-bar{display:flex;align-items:center;gap:1px}
-#columnist-promo .cp-quality{font-size:11px;font-weight:700;letter-spacing:.04em;border:1px solid #ffffff65;border-radius:4px;padding:2px 5px;margin-left:auto;line-height:1.4}
+#columnist-promo .cp-bar{display:flex;align-items:center;justify-content:space-between;gap:0}
+#columnist-promo .cp-bar .cp-btn{flex:1 1 0;min-width:0;max-width:48px}
+#columnist-promo .cp-quality{font-size:12px;font-weight:750;letter-spacing:.03em;line-height:1.4;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff65}
+#columnist-promo .cp-cc.cp-selected{color:#a5ecff;box-shadow:inset 0 -2px #a5ecff;border-radius:6px}
+#columnist-promo .cp-btn[aria-expanded=true]{background:#ffffff24}
 #columnist-promo .cp-timeline{display:flex;align-items:center;gap:8px}
 #columnist-promo .cp-time{font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
 #columnist-promo input[type=range]{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:20px;margin:0;background:transparent;cursor:pointer;--played:0%;--buffered:0%}
@@ -24,10 +27,17 @@ html.cp-modal-open{overflow:hidden}
 #columnist-promo input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:#fff;border-radius:50%;margin-top:-4px}
 #columnist-promo input[type=range]::-moz-range-track{height:4px;border-radius:5px;background:linear-gradient(to right,#e9faff 0 var(--played),#ffffff80 var(--played) var(--buffered),#ffffff32 var(--buffered) 100%)}
 #columnist-promo input[type=range]::-moz-range-thumb{width:12px;height:12px;background:#fff;border:0;border-radius:50%}
-#columnist-promo .cp-picks{display:grid;gap:8px;background:#11151dec;border:1px solid #ffffff25;border-radius:12px;padding:10px;max-height:35dvh;overflow:auto;backdrop-filter:blur(12px)}
-#columnist-promo .cp-picks label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:8px;font-size:12px;text-align:start;overflow-wrap:anywhere}
+#columnist-promo .cp-picks{position:absolute;z-index:4;right:10px;bottom:88px;width:min(248px,calc(100% - 20px));display:flex;flex-direction:column;max-height:min(45%,330px);background:#111721f2;border:1px solid #ffffff26;border-radius:13px;box-shadow:0 8px 32px #0009;backdrop-filter:blur(18px);overflow:hidden;direction:ltr}
+#columnist-promo .cp-menu-title{padding:12px 14px;font-size:13px;font-weight:650;border-bottom:1px solid #ffffff1c;text-align:start}
+#columnist-promo .cp-menu-list{overflow:auto;min-height:0;overscroll-behavior:contain;padding:4px;scrollbar-width:thin}
+#columnist-promo .cp-option{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 10px;font:inherit;font-size:13px;text-align:start;border:0;border-radius:7px;color:#fff;background:transparent;cursor:pointer}
+#columnist-promo .cp-option:hover,#columnist-promo .cp-option[aria-pressed=true]{background:#ffffff12}
+#columnist-promo .cp-check{color:#a5ecff;font-weight:700;min-width:16px;text-align:center}
 #columnist-promo[dir=rtl] .cp-picks{direction:rtl}
-#columnist-promo select{min-width:0;width:100%;font:inherit;color:#fff;background:#242936;border:1px solid #ffffff28;border-radius:6px;min-height:36px;padding:5px}
+#columnist-promo .cp-captions{position:absolute;z-index:2;left:5%;right:5%;bottom:max(112px,19%);text-align:center;pointer-events:none;font-size:clamp(12px,2.05vh,20px);line-height:1.42;font-weight:550;text-shadow:0 1px 3px #000;white-space:pre-line;overflow-wrap:break-word}
+#columnist-promo .cp-captions span{background:#080b11db;color:#fff;padding:.18em .45em;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:4px}
+#columnist-promo .cp-menu-open .cp-captions{visibility:hidden}
+@media(max-height:560px){#columnist-promo .cp-captions{bottom:max(72px,20%);font-size:12px}#columnist-promo .cp-picks{bottom:68px;max-height:58%}}
 #columnist-promo .cp-status{margin:0;background:#261c1de8;border-radius:8px;padding:8px;color:#ffded9;font-size:12px}
 #columnist-promo .cp-loading{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0005;font-size:13px;pointer-events:none}
 #columnist-promo .cp-spinner{width:35px;height:35px;border:3px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:cp-spin .8s linear infinite}
