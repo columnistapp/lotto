@@ -1,0 +1,44 @@
+name: Extract approved promo media once
+on:
+  push:
+    branches: [promo-media-extract]
+    paths: ['.github/workflows/extract-promo.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and extract only approved media
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, hashlib
+          from pathlib import Path
+          root=Path('Media/promo')
+          codes='ar cs-cz da-dk de-de el-gr en es-es fi-fi fr-fr hi-in id it-it ja-jp ko-kr nl-nl no-no pl pt-br ru-ru sv-se th tr vi zh-hans zh-hant'.split()
+          expected={'Columnist_Lotto_Analytics_AI_Multilingual.mp4'} | {'audio/'+c+'.mp3' for c in codes} | {'subtitles/'+c+'.vtt' for c in codes}
+          files={}
+          for archive in ('Media/Columnist_Lotto_Analytics_AI_Multilingual.zip','Media/promo.zip'):
+              with zipfile.ZipFile(archive) as z:
+                  assert z.testzip() is None
+                  for entry in z.infolist():
+                      if entry.is_dir(): continue
+                      assert entry.filename in expected and entry.filename not in files
+                      files[entry.filename]=z.read(entry)
+          assert set(files)==expected
+          assert hashlib.sha256(files['Columnist_Lotto_Analytics_AI_Multilingual.mp4']).hexdigest()=='a73f9a617ea8610e00eae2cd650965284a8191a04afb16358414c4c09af0b42f'
+          for name,data in files.items():
+              if name.endswith('.mp3'): assert len(data)==600524
+              if name.endswith('.vtt'): assert data.startswith(b'WEBVTT')
+              p=root/name
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(data)
+          print('Extracted',len(files),'validated media files')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Media/promo
+          git commit -m 'Extract approved promo video, audio and subtitles'
+          git push origin HEAD:promo-media-extract
