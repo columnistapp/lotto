@@ -33,7 +33,9 @@ html.cp-modal-open{overflow:hidden}
 #columnist-promo .cp-spinner{width:35px;height:35px;border:3px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:cp-spin .8s linear infinite}
 @keyframes cp-spin{to{transform:rotate(360deg)}}
 #columnist-promo [hidden]{display:none!important}
-#columnist-promo .cp-idle .cp-top,#columnist-promo .cp-idle .cp-bottom{opacity:0;pointer-events:none}
+#columnist-promo .cp-idle .cp-bottom,#columnist-promo .cp-idle h2{opacity:0;pointer-events:none}
+#columnist-promo .cp-idle .cp-top{background:none;pointer-events:none}
+#columnist-promo .cp-idle .cp-close{pointer-events:auto}
 #columnist-promo button:focus-visible,#columnist-promo select:focus-visible,#columnist-promo input:focus-visible{outline:2px solid #a5ecff;outline-offset:2px}
 #columnist-promo:fullscreen,#columnist-promo.cp-expanded{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#000;display:grid;place-items:center}
 #columnist-promo:fullscreen .cp-stage,#columnist-promo.cp-expanded .cp-stage{width:min(100vw,56.25dvh);height:min(100dvh,177.778vw)}
