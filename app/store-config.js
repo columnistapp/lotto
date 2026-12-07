@@ -21,17 +21,25 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
 });
 
 /*
- * Official, unmodified, locally hosted badge files only. An empty map deliberately
- * uses plain, truthful store links rather than unverified artwork or remote images.
- * Populate after obtaining authorized artwork from each store's official portal.
- * Use a single Apple badge per layout (iOS takes priority if both are active).
- * Example entry: android: {file:"store-badges/google-play-en.png",alt:"Get it on Google Play"}
- * The file must be relative to this script; do not add third-party URLs.
+ * Official, unmodified, locally hosted artwork; no third-party requests.
+ * Apple: developer.apple.com/app-store/marketing/guidelines/
+ * Google: partnermarketinghub.withgoogle.com/brands/google-play/
+ * Huawei: AppGallery Connect, Download badges of all languages.
+ * Microsoft: github.com/microsoft/app-store-badge/tree/04e2f38e29e5d8a24ddb465778dde36869839a0d/src/images
+ * Huawei languages missing from the official package use its English PNG.
+ * Only published/active stores show badges. One Apple badge per layout.
  */
 (function(){
   "use strict";
   var base=new URL(".",document.currentScript.src);
-  var badges=Object.freeze({});
+  var huaweiLanguages=["ar","cs-cz","da-dk","el-gr","es-es","fr-fr","id","it-it","ja-jp","ko-kr","nl-nl","pl","pt-br","ru-ru","tr-tr"];
+  var badgeLanguages=["en-us","tr-tr","de-de","it-it","ja-jp","pt-br","es-es","ar","ko-kr","zh-hans","zh-hant","th","fr-fr","vi","pl","nl-nl","el-gr","ru-ru","id","hi-in","sv-se","no-no","da-dk","cs-cz","fi-fi"];
+  function badgeFor(store,lang){
+    var code=badgeLanguages.indexOf(lang)>=0?lang:"en-us",id=store.id,ext="svg";
+    if(id==="harmony")id="huawei";
+    if(id==="huawei"&&huaweiLanguages.indexOf(code)<0){code="en-us";ext="png";}
+    return {file:"store-badges/"+id+"-"+code+"."+ext,alt:store.name};
+  }
   var defaults={ios:false,macos:false,android:false,huawei:false,windows:false,harmony:false};
   var stores=[
     {id:"ios",href:"https://apps.apple.com/app/id6826434377",name:"App Store for iOS",device:"phone"},
@@ -289,7 +297,7 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
       card.setAttribute("data-store",store.id);
       if(enabled){card.href=store.href;}
       else{card.setAttribute("aria-disabled","true");card.title=paused?pausedLabel:(store.id==="harmony"?strings[37]:strings[36]);}
-      var asset=enabled?badges[store.id]:null;
+      var asset=enabled?badgeFor(store,lang):null;
       var apple=store.id==="ios"||store.id==="macos";
       if(apple&&appleBadgeShown)asset=null;
       if(asset&&/^store-badges\/[a-z0-9_.-]+\.(svg|png)$/i.test(asset.file)){
