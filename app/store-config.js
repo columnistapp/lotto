@@ -1,7 +1,7 @@
 /*
  * COLUMNIST STORE AVAILABILITY
  * true  = active, clickable, and eligible for automatic device redirection
- * false = shown as inactive, with no link and no automatic redirection
+ * false = hidden, with no link and no automatic redirection
  *
  * When a store is ready, change only its value from false to true.
  */
@@ -14,7 +14,7 @@ window.COLUMNIST_STORE_CONFIG = Object.freeze({
   harmony: false
 });
 
-/* Inactive stores whose publication plans are on hold. Active stores take precedence. */
+/* Publication planning flags retained; inactive stores are hidden on both pages. */
 window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
   huawei: true,
   harmony: true
@@ -286,56 +286,97 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
     return '<span class="store-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+shapes[store.device]+'</svg></span>';
   }
   function render(nav,strings,lang,notice){
-    var config=window.COLUMNIST_STORE_CONFIG||defaults,onHold=window.COLUMNIST_STORE_ON_HOLD||{};
+    var config=window.COLUMNIST_STORE_CONFIG||defaults;
+    var active=stores.filter(function(store){return config[store.id]===true;});
     nav.innerHTML="";
+    nav.hidden=active.length===0;
+    nav.setAttribute("data-count",String(active.length));
+    var panel=nav.closest("#platforms");
+    if(panel)panel.hidden=active.length===0;
     var appleBadgeShown=false,used={};
-    stores.forEach(function(store){
-      var enabled=config[store.id]===true,paused=!enabled&&onHold[store.id]===true;
-      var pausedLabel=strings[39]||"Plans on hold";
-      var card=document.createElement(enabled?"a":"div");
-      card.className="store"+(enabled?"":" is-disabled");
+    active.forEach(function(store){
+      var card=document.createElement("a");
+      card.className="store";
       card.setAttribute("data-store",store.id);
-      if(enabled){card.href=store.href;}
-      else{card.setAttribute("aria-disabled","true");card.title=paused?pausedLabel:(store.id==="harmony"?strings[37]:strings[36]);}
-      var asset=enabled?badgeFor(store,lang):null;
+      card.href=store.href;
+      var asset=badgeFor(store,lang);
       var apple=store.id==="ios"||store.id==="macos";
       if(apple&&appleBadgeShown)asset=null;
+      function addLabel(text){
+        var name=document.createElement("span");
+        name.className="store-name";name.textContent=text;card.appendChild(name);
+      }
       if(asset&&/^store-badges\/[a-z0-9_.-]+\.(svg|png)$/i.test(asset.file)){
         if(apple)appleBadgeShown=true;
         used[store.id]=true;
         card.classList.add("has-badge");
         var img=document.createElement("img");
         img.className="store-badge";img.alt=asset.alt;img.src=new URL(asset.file,base).href;
-        img.addEventListener("error",function(){img.remove();card.classList.remove("has-badge");card.insertAdjacentHTML("afterbegin",icon(store));});
         card.appendChild(img);
-      }else{card.insertAdjacentHTML("beforeend",icon(store));}
-      var name=document.createElement("span");
-      name.className="store-name";name.textContent=store.name;card.appendChild(name);
-      if(!enabled){var status=document.createElement("span");status.className="store-status";status.textContent=paused?pausedLabel:(store.id==="harmony"?strings[35]:strings[34]);card.appendChild(status);}
+        // AppGallery uses the same badge for both platforms: distinguish the two destinations only when needed.
+        if(config.huawei===true&&config.harmony===true&&(store.id==="huawei"||store.id==="harmony")){
+          addLabel(store.id==="huawei"?"Android™":"HarmonyOS");
+        }
+        img.addEventListener("error",function(){
+          card.innerHTML="";
+          card.classList.remove("has-badge");
+          card.insertAdjacentHTML("afterbegin",icon(store));
+          addLabel(store.name);
+        });
+      }else{
+        // Keep the second Apple destination usable without duplicating the Apple badge.
+        card.insertAdjacentHTML("beforeend",icon(store));
+        addLabel(store.name);
+      }
       nav.appendChild(card);
     });
     if(notice){
       notice.innerHTML="";
-      var heading=document.createElement("h2");
-      heading.textContent=titles[lang]||titles["en-us"];notice.appendChild(heading);
-      var p=document.createElement("p"),pattern=creditPatterns[lang]||creditPatterns["en-us"];
-      function marks(items,owner,service){
-        return pattern[service?1:0].replace("{m}",items.join(lang==="ar"?"، ":(lang==="zh-hans"||lang==="zh-hant"||lang==="ja-jp"?"、":", "))).replace("{o}",owner);
+      notice.hidden=active.length===0;
+      if(active.length){
+        var heading=document.createElement("h2");
+        heading.textContent=titles[lang]||titles["en-us"];notice.appendChild(heading);
+        var p=document.createElement("p"),pattern=creditPatterns[lang]||creditPatterns["en-us"];
+        function marks(items,owner,service){
+          var conjunctions={"en-us":" and ","tr-tr":" ve ","de-de":" und ","it-it":" e ","pt-br":" e ","es-es":" y ","fr-fr":" et ","vi":" và ","pl":" i ","nl-nl":" en ","el-gr":" και ","ru-ru":" и ","id":" dan ","hi-in":" और ","sv-se":" och ","no-no":" og ","da-dk":" og ","cs-cz":" a ","fi-fi":" ja ","ar":" و","th":" และ ","ko-kr":" 및 ","zh-hans":"和","zh-hant":"及","ja-jp":"および"};
+          var sep=lang==="ar"?"، ":(lang==="zh-hans"||lang==="zh-hant"||lang==="ja-jp"?"、":", ");
+          var label=items.length>1?items.slice(0,-1).join(sep)+(conjunctions[lang]||" and ")+items[items.length-1]:items[0];
+          var template=pattern[service?1:0];
+          if(items.length===1&&lang==="en-us")template=service?"{m} is a service mark of {o}.":"{m} is a trademark of {o}.";
+          if(items.length===1&&lang==="tr-tr")template=service?"{m}, {o} şirketinin hizmet markasıdır.":"{m}, {o} şirketinin ticari markasıdır.";
+          return template.replace("{m}",label).replace("{o}",owner);
+        }
+        var lines=[];
+        if(config.ios===true||config.macos===true){
+          var appleMarks=["Apple"];
+          if(appleBadgeShown)appleMarks.push(pattern[3]);
+          if(config.macos===true)appleMarks.push("macOS");
+          lines.push(marks(appleMarks,"Apple Inc.",false));
+          var serviceMarks=[];
+          if(config.ios===true)serviceMarks.push("App Store");
+          if(config.macos===true)serviceMarks.push("Mac App Store");
+          lines.push(marks(serviceMarks,"Apple Inc.",true));
+          if(config.ios===true)lines.push(pattern[2]);
+        }
+        if(config.android===true||config.huawei===true){
+          var googleMarks=[];
+          if(config.huawei===true)googleMarks.push("Android");
+          if(config.android===true){googleMarks.push("Google Play");if(used.android)googleMarks.push(pattern[4]);}
+          lines.push(marks(googleMarks,"Google LLC",false));
+        }
+        if(config.windows===true){
+          var msMarks=["Microsoft","Microsoft Store"];
+          if(used.windows)msMarks.push(pattern[5]);
+          lines.push(marks(msMarks,lang==="en-us"?"the Microsoft group of companies":"Microsoft",false));
+        }
+        if(config.huawei===true||config.harmony===true){
+          var huaweiMarks=["HUAWEI","AppGallery"];
+          if(config.harmony===true)huaweiMarks.push("HarmonyOS");
+          if(used.huawei||used.harmony)huaweiMarks.push(pattern[6]);
+          lines.push(marks(huaweiMarks,"Huawei Technologies Co., Ltd.",false));
+        }
+        p.lang=lang;p.dir=lang==="ar"?"rtl":"ltr";p.textContent=lines.join(" ");notice.appendChild(p);
       }
-      var appleMarks=["Apple","macOS"],googleMarks=["Android","Google Play"],msMarks=["Microsoft","Microsoft Store"],huaweiMarks=["HUAWEI","AppGallery","HarmonyOS"];
-      if(appleBadgeShown)appleMarks.push(pattern[3]);
-      if(used.android)googleMarks.push(pattern[4]);
-      if(used.windows)msMarks.push(pattern[5]);
-      if(used.huawei||used.harmony)huaweiMarks.push(pattern[6]);
-      var lines=[
-        marks(appleMarks,"Apple Inc.",false),
-        marks(["App Store","Mac App Store"],"Apple Inc.",true),
-        pattern[2],
-        marks(googleMarks,"Google LLC",false),
-        marks(msMarks,lang==="en-us"?"the Microsoft group of companies":"Microsoft",false),
-        marks(huaweiMarks,"Huawei Technologies Co., Ltd.",false)
-      ];
-      p.lang=lang;p.dir=lang==="ar"?"rtl":"ltr";p.textContent=lines.join(" ");notice.appendChild(p);
     }
     return {config:config,stores:stores};
   }
