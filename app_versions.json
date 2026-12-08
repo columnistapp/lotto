@@ -30,7 +30,7 @@
     "android_gms": {
       "enabled": true,
       "test": [],
-      "live": ["1.0.0"]
+      "live": ["1.0.0", "1.0.1"]
     },
     "android_hms": {
       "enabled": true,
