@@ -6,7 +6,7 @@
       "mandatory": true
     },
     "android_hms": {
-      "version": "1.0.0",
+      "version": "0.96.0",
       "mandatory": true
     },
     "ios": {
