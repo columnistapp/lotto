@@ -129,5 +129,5 @@
  function openPromo(){if(root.open)return;audible=false;wanted=!matchMedia('(prefers-reduced-motion: reduce)').matches;clear();root.showModal();document.documentElement.classList.add('cp-modal-open');closeMenu();loadQuality(quality.value==='auto'?preferred():quality.value);if(wanted)stall();timer=setInterval(tick,250);showControls();}
  function cleanup(){stop();audible=false;switching=false;buffering=false;clearInterval(timer);clearTimeout(hideTimer);clearTimeout(stallTimer);if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});root.classList.remove('cp-expanded');fullscreenUI();if(track){track.track.mode='disabled';track.remove();track=null;}renderCaptions();closeMenu();video.removeAttribute('src');video.load();audio.removeAttribute('src');audio.load();loaded='';document.documentElement.classList.remove('cp-modal-open');replay.focus({preventScroll:true});}
  root.addEventListener('close',cleanup);close.addEventListener('click',()=>root.close());replay.addEventListener('click',openPromo);window.addEventListener('pagehide',()=>{if(root.open)root.close();stop();});
- openPromo();
+ // Open only when the visitor clicks the floating introduction button.
 })();

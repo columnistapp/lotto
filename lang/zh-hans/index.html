@@ -117,9 +117,8 @@ html[dir="rtl"] .footer-links .footer-social{direction:ltr;justify-content:flex-
 <h2>使用您自己的数据</h2>
 <p>创建自己的彩票开奖结果档案。手动输入开奖数据、导入受支持的 Excel 文件，或使用兼容的数据源链接。在同一处查看不同时期的彩票开奖结果以及您的历史开奖记录。</p>
 <p>乐透及彩票分析不必局限于某一种游戏。您可以自行选择希望研究的开奖数据并设置分析选项。</p>
-<p>Columnist: Lotto Analytics AI 是一款独立的数据分析和模拟应用。不提供预载的彩票开奖结果，所有分析均基于用户提供的数据。本应用不组织开奖，不提供投注服务，也不创建、购买或销售彩票及投注单。</p>
 </section>
-<p id="notice" class="notice">Columnist: Lotto Analytics AI 是一款分析工具，而非投注服务。彩票开奖结果具有随机性；历史结果和 AI 分析不保证未来结果。</p>
+<p id="notice" class="notice">Columnist: Lotto Analytics AI 是一款独立的数据分析和模拟应用。不提供预载的彩票开奖结果，所有分析均基于用户提供的数据。本应用不组织开奖，不提供投注服务，也不创建、购买或销售彩票及投注单。彩票开奖结果具有随机性；历史结果和 AI 分析不保证未来结果。</p>
 </main>
 <footer><div class="wrap footer-row"><div class="footer-brand"><img src="./Media/columnist-developer.png" width="60" height="60" alt="Columnist App" loading="lazy"><div class="footer-brand-copy"><div class="footer-brand-name" dir="ltr">Columnist App™</div><div class="footer-brand-product" id="footerBrandProduct" dir="ltr">© 2026 Columnist: Lotto Analytics AI</div><div class="footer-copyright" id="footerCopyright">由 Columnist App 开发和提供。 保留所有权利。</div></div></div><div class="footer-links"><div class="legal footer-social" dir="ltr"><a href="https://www.facebook.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Facebook</a><a href="https://www.instagram.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Instagram</a><a href="https://www.threads.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Threads</a><a href="https://www.tiktok.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">TikTok</a><a href="https://x.com/columnist_app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">X</a><a href="https://www.youtube.com/@ColumnistApp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube</a></div><div class="legal"><a id="footerTerms" href="./terms/?lang=zh-hans">使用条款</a><a id="footerPrivacy" href="./privacy/?lang=zh-hans">隐私政策</a><a id="contactLink" href="mailto:columnist.app@gmail.com">联系我们</a><a id="accountDeletionLink" href="./users/?lang=zh-hans">删除账户</a></div></div></div><div class="wrap website-privacy" aria-labelledby="websitePrivacyTitle"><h2 id="websitePrivacyTitle">网站隐私</h2><p><span id="websitePrivacyText">本网站不使用 Cookie、访客追踪或分析工具。托管服务提供商 GitHub Pages 出于安全目的记录 IP 地址。</span> <a id="websitePrivacyLink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a></p></div><div class="wrap store-trademarks" id="storeTrademarkNotice"></div></footer>
 <script src="./app/site-languages.js"></script>
@@ -139,7 +138,7 @@ const languageSelect=document.getElementById("languageSelect");
 locale.select(languageSelect,preferred);
 languageSelect.addEventListener("change",()=>{const target=new URL("./lang/"+languageSelect.value+"/",document.baseURI);location.href=target.href;});
 const keys=["featuresTitle","featuresIntro","analysisTitle","analysisText","aiTitle","aiText","simTitle","simText","notice","platformsTitle","platformsText","footerTerms","footerPrivacy","contactLink","languageLabel","accountDeletionLink"];
-keys.forEach((id,i)=>{if(![0,1,2,4,6].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
+keys.forEach((id,i)=>{if(![0,1,2,4,6,8].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
 document.getElementById("stores").setAttribute("aria-label",strings[38]);
 document.querySelector(".wordmark").href="./lang/"+preferred+"/";
 document.getElementById("footerTerms").href="./terms/?lang="+preferred;
@@ -173,6 +172,6 @@ $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pause
 })();
 </script>
 <dialog id="columnist-promo"></dialog>
-<script src="./app/promo-player.js?v=3"></script>
+<script src="./app/promo-player.js?v=4"></script>
 </body>
 </html>

@@ -117,9 +117,8 @@ html[dir="rtl"] .footer-links .footer-social{direction:ltr;justify-content:flex-
 <h2>나만의 데이터로 분석하기</h2>
 <p>나만의 로또 결과 기록을 만들어 보세요. 추첨 데이터를 직접 입력하거나, 지원되는 Excel 파일을 가져오거나, 호환되는 데이터 소스 링크를 사용할 수 있습니다. 여러 기간의 복권 결과와 나만의 로또 추첨 기록을 한곳에서 확인하세요.</p>
 <p>로또 및 복권 분석을 특정 게임으로 제한할 필요가 없습니다. 분석하려는 추첨 데이터와 분석 설정을 직접 지정하세요.</p>
-<p>Columnist: Lotto Analytics AI는 독립적인 데이터 분석 및 시뮬레이션 앱입니다. 미리 제공되는 로또 추첨 결과는 없으며, 모든 분석은 사용자가 제공한 데이터를 기반으로 합니다. 추첨을 진행하거나 베팅 서비스를 제공하지 않으며, 복권이나 베팅 용지를 생성, 구매 또는 판매하지 않습니다.</p>
 </section>
-<p id="notice" class="notice">Columnist: Lotto Analytics AI는 분석 도구이며 베팅 서비스가 아닙니다. 복권 추첨은 무작위이며 과거 결과와 AI 분석은 미래 결과를 보장하지 않습니다.</p>
+<p id="notice" class="notice">Columnist: Lotto Analytics AI는 독립적인 데이터 분석 및 시뮬레이션 앱입니다. 미리 제공되는 로또 추첨 결과는 없으며, 모든 분석은 사용자가 제공한 데이터를 기반으로 합니다. 추첨을 진행하거나 베팅 서비스를 제공하지 않으며, 복권이나 베팅 용지를 생성, 구매 또는 판매하지 않습니다. 복권 추첨은 무작위이며 과거 결과와 AI 분석은 미래 결과를 보장하지 않습니다.</p>
 </main>
 <footer><div class="wrap footer-row"><div class="footer-brand"><img src="./Media/columnist-developer.png" width="60" height="60" alt="Columnist App" loading="lazy"><div class="footer-brand-copy"><div class="footer-brand-name" dir="ltr">Columnist App™</div><div class="footer-brand-product" id="footerBrandProduct" dir="ltr">© 2026 Columnist: Lotto Analytics AI</div><div class="footer-copyright" id="footerCopyright">Columnist App에서 개발하고 제공합니다. 모든 권리 보유.</div></div></div><div class="footer-links"><div class="legal footer-social" dir="ltr"><a href="https://www.facebook.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Facebook</a><a href="https://www.instagram.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Instagram</a><a href="https://www.threads.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Threads</a><a href="https://www.tiktok.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">TikTok</a><a href="https://x.com/columnist_app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">X</a><a href="https://www.youtube.com/@ColumnistApp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube</a></div><div class="legal"><a id="footerTerms" href="./terms/?lang=ko-kr">이용약관</a><a id="footerPrivacy" href="./privacy/?lang=ko-kr">개인정보 처리방침</a><a id="contactLink" href="mailto:columnist.app@gmail.com">문의하기</a><a id="accountDeletionLink" href="./users/?lang=ko-kr">계정 삭제</a></div></div></div><div class="wrap website-privacy" aria-labelledby="websitePrivacyTitle"><h2 id="websitePrivacyTitle">웹사이트 개인정보 보호</h2><p><span id="websitePrivacyText">이 웹사이트는 쿠키, 방문자 추적 또는 분석 도구를 사용하지 않습니다. 호스팅 제공업체인 GitHub Pages는 보안을 위해 IP 주소를 기록합니다.</span> <a id="websitePrivacyLink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 보호 정책</a></p></div><div class="wrap store-trademarks" id="storeTrademarkNotice"></div></footer>
 <script src="./app/site-languages.js"></script>
@@ -139,7 +138,7 @@ const languageSelect=document.getElementById("languageSelect");
 locale.select(languageSelect,preferred);
 languageSelect.addEventListener("change",()=>{const target=new URL("./lang/"+languageSelect.value+"/",document.baseURI);location.href=target.href;});
 const keys=["featuresTitle","featuresIntro","analysisTitle","analysisText","aiTitle","aiText","simTitle","simText","notice","platformsTitle","platformsText","footerTerms","footerPrivacy","contactLink","languageLabel","accountDeletionLink"];
-keys.forEach((id,i)=>{if(![0,1,2,4,6].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
+keys.forEach((id,i)=>{if(![0,1,2,4,6,8].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
 document.getElementById("stores").setAttribute("aria-label",strings[38]);
 document.querySelector(".wordmark").href="./lang/"+preferred+"/";
 document.getElementById("footerTerms").href="./terms/?lang="+preferred;
@@ -173,6 +172,6 @@ $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pause
 })();
 </script>
 <dialog id="columnist-promo"></dialog>
-<script src="./app/promo-player.js?v=3"></script>
+<script src="./app/promo-player.js?v=4"></script>
 </body>
 </html>

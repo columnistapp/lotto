@@ -117,9 +117,8 @@ html[dir="rtl"] .footer-links .footer-social{direction:ltr;justify-content:flex-
 <h2>Εργαστείτε με τα δικά σας δεδομένα</h2>
 <p>Δημιουργήστε το δικό σας αρχείο αποτελεσμάτων λότο. Εισαγάγετε χειροκίνητα τα δεδομένα κληρώσεων, εισαγάγετε υποστηριζόμενα αρχεία Excel ή χρησιμοποιήστε συνδέσμους προς συμβατές πηγές δεδομένων. Εξετάστε αποτελέσματα λοταρίας από διαφορετικές περιόδους και το ιστορικό κληρώσεων λότο σας σε ένα μέρος.</p>
 <p>Μην περιορίζετε την ανάλυση λότο και λοταρίας σε ένα συγκεκριμένο παιχνίδι. Επιλέξτε τα δεδομένα κληρώσεων που θέλετε να εξετάσετε και καθορίστε τις ρυθμίσεις ανάλυσης.</p>
-<p>Το Columnist: Lotto Analytics AI είναι μια ανεξάρτητη εφαρμογή ανάλυσης δεδομένων και προσομοίωσης. Δεν παρέχει προφορτωμένα αποτελέσματα κληρώσεων λότο· όλες οι αναλύσεις βασίζονται σε δεδομένα που παρέχει ο χρήστης. Δεν διοργανώνει κληρώσεις, δεν προσφέρει υπηρεσίες στοιχηματισμού και δεν δημιουργεί, αγοράζει ή πουλά λαχεία ή δελτία στοιχημάτων.</p>
 </section>
-<p id="notice" class="notice">Το Columnist: Lotto Analytics AI είναι εργαλείο ανάλυσης, όχι υπηρεσία στοιχηματισμού. Οι κληρώσεις λοταρίας είναι τυχαίες· τα παλαιότερα αποτελέσματα και οι αναλύσεις AI δεν εγγυώνται μελλοντικά αποτελέσματα.</p>
+<p id="notice" class="notice">Το Columnist: Lotto Analytics AI είναι μια ανεξάρτητη εφαρμογή ανάλυσης δεδομένων και προσομοίωσης. Δεν παρέχει προφορτωμένα αποτελέσματα κληρώσεων λότο· όλες οι αναλύσεις βασίζονται σε δεδομένα που παρέχει ο χρήστης. Δεν διοργανώνει κληρώσεις, δεν προσφέρει υπηρεσίες στοιχηματισμού και δεν δημιουργεί, αγοράζει ή πουλά λαχεία ή δελτία στοιχημάτων. Οι κληρώσεις λοταρίας είναι τυχαίες· τα παλαιότερα αποτελέσματα και οι αναλύσεις AI δεν εγγυώνται μελλοντικά αποτελέσματα.</p>
 </main>
 <footer><div class="wrap footer-row"><div class="footer-brand"><img src="./Media/columnist-developer.png" width="60" height="60" alt="Columnist App" loading="lazy"><div class="footer-brand-copy"><div class="footer-brand-name" dir="ltr">Columnist App™</div><div class="footer-brand-product" id="footerBrandProduct" dir="ltr">© 2026 Columnist: Lotto Analytics AI</div><div class="footer-copyright" id="footerCopyright">Αναπτύχθηκε και παρέχεται από την Columnist App. Με επιφύλαξη παντός δικαιώματος.</div></div></div><div class="footer-links"><div class="legal footer-social" dir="ltr"><a href="https://www.facebook.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Facebook</a><a href="https://www.instagram.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Instagram</a><a href="https://www.threads.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Threads</a><a href="https://www.tiktok.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">TikTok</a><a href="https://x.com/columnist_app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">X</a><a href="https://www.youtube.com/@ColumnistApp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube</a></div><div class="legal"><a id="footerTerms" href="./terms/?lang=el-gr">Όροι χρήσης</a><a id="footerPrivacy" href="./privacy/?lang=el-gr">Πολιτική απορρήτου</a><a id="contactLink" href="mailto:columnist.app@gmail.com">Επικοινωνία</a><a id="accountDeletionLink" href="./users/?lang=el-gr">Διαγραφή λογαριασμού</a></div></div></div><div class="wrap website-privacy" aria-labelledby="websitePrivacyTitle"><h2 id="websitePrivacyTitle">Απόρρητο ιστοτόπου</h2><p><span id="websitePrivacyText">Αυτός ο ιστότοπος δεν χρησιμοποιεί cookies, παρακολούθηση επισκεπτών ή εργαλεία ανάλυσης. Ο πάροχος φιλοξενίας GitHub Pages καταγράφει διευθύνσεις IP για λόγους ασφαλείας.</span> <a id="websitePrivacyLink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Δήλωση απορρήτου του GitHub</a></p></div><div class="wrap store-trademarks" id="storeTrademarkNotice"></div></footer>
 <script src="./app/site-languages.js"></script>
@@ -139,7 +138,7 @@ const languageSelect=document.getElementById("languageSelect");
 locale.select(languageSelect,preferred);
 languageSelect.addEventListener("change",()=>{const target=new URL("./lang/"+languageSelect.value+"/",document.baseURI);location.href=target.href;});
 const keys=["featuresTitle","featuresIntro","analysisTitle","analysisText","aiTitle","aiText","simTitle","simText","notice","platformsTitle","platformsText","footerTerms","footerPrivacy","contactLink","languageLabel","accountDeletionLink"];
-keys.forEach((id,i)=>{if(![0,1,2,4,6].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
+keys.forEach((id,i)=>{if(![0,1,2,4,6,8].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
 document.getElementById("stores").setAttribute("aria-label",strings[38]);
 document.querySelector(".wordmark").href="./lang/"+preferred+"/";
 document.getElementById("footerTerms").href="./terms/?lang="+preferred;
@@ -173,6 +172,6 @@ $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pause
 })();
 </script>
 <dialog id="columnist-promo"></dialog>
-<script src="./app/promo-player.js?v=3"></script>
+<script src="./app/promo-player.js?v=4"></script>
 </body>
 </html>

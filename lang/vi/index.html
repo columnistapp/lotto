@@ -117,9 +117,8 @@ html[dir="rtl"] .footer-links .footer-social{direction:ltr;justify-content:flex-
 <h2>Làm việc với dữ liệu của riêng bạn</h2>
 <p>Tạo kho lưu trữ kết quả xổ số của riêng bạn. Nhập dữ liệu kỳ quay theo cách thủ công, nhập các tệp Excel được hỗ trợ hoặc sử dụng liên kết đến nguồn dữ liệu tương thích. Xem kết quả xổ số trong nhiều giai đoạn và lịch sử các kỳ quay của bạn tại một nơi.</p>
 <p>Không giới hạn việc phân tích lotto và xổ số ở một trò chơi cụ thể. Tự chọn dữ liệu kỳ quay muốn nghiên cứu và thiết lập các tùy chọn phân tích.</p>
-<p>Columnist: Lotto Analytics AI là ứng dụng phân tích dữ liệu và mô phỏng độc lập. Ứng dụng không cung cấp sẵn kết quả quay xổ số; mọi phân tích đều dựa trên dữ liệu do người dùng cung cấp. Ứng dụng không tổ chức quay số, không cung cấp dịch vụ cá cược và không tạo, mua hoặc bán vé xổ số hay phiếu cược.</p>
 </section>
-<p id="notice" class="notice">Columnist: Lotto Analytics AI là công cụ phân tích, không phải dịch vụ cá cược. Kết quả xổ số mang tính ngẫu nhiên; kết quả quá khứ và phân tích AI không đảm bảo kết quả tương lai.</p>
+<p id="notice" class="notice">Columnist: Lotto Analytics AI là ứng dụng phân tích dữ liệu và mô phỏng độc lập. Ứng dụng không cung cấp sẵn kết quả quay xổ số; mọi phân tích đều dựa trên dữ liệu do người dùng cung cấp. Ứng dụng không tổ chức quay số, không cung cấp dịch vụ cá cược và không tạo, mua hoặc bán vé xổ số hay phiếu cược. Kết quả xổ số mang tính ngẫu nhiên; kết quả quá khứ và phân tích AI không đảm bảo kết quả tương lai.</p>
 </main>
 <footer><div class="wrap footer-row"><div class="footer-brand"><img src="./Media/columnist-developer.png" width="60" height="60" alt="Columnist App" loading="lazy"><div class="footer-brand-copy"><div class="footer-brand-name" dir="ltr">Columnist App™</div><div class="footer-brand-product" id="footerBrandProduct" dir="ltr">© 2026 Columnist: Lotto Analytics AI</div><div class="footer-copyright" id="footerCopyright">Được phát triển và cung cấp bởi Columnist App. Mọi quyền được bảo lưu.</div></div></div><div class="footer-links"><div class="legal footer-social" dir="ltr"><a href="https://www.facebook.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Facebook</a><a href="https://www.instagram.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Instagram</a><a href="https://www.threads.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Threads</a><a href="https://www.tiktok.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">TikTok</a><a href="https://x.com/columnist_app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">X</a><a href="https://www.youtube.com/@ColumnistApp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube</a></div><div class="legal"><a id="footerTerms" href="./terms/?lang=vi">Điều khoản sử dụng</a><a id="footerPrivacy" href="./privacy/?lang=vi">Chính sách quyền riêng tư</a><a id="contactLink" href="mailto:columnist.app@gmail.com">Liên hệ</a><a id="accountDeletionLink" href="./users/?lang=vi">Xóa tài khoản</a></div></div></div><div class="wrap website-privacy" aria-labelledby="websitePrivacyTitle"><h2 id="websitePrivacyTitle">Quyền riêng tư trên trang web</h2><p><span id="websitePrivacyText">Trang web này không sử dụng cookie, công cụ theo dõi khách truy cập hoặc công cụ phân tích. Nhà cung cấp dịch vụ lưu trữ GitHub Pages ghi lại địa chỉ IP vì mục đích bảo mật.</span> <a id="websitePrivacyLink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Tuyên bố về quyền riêng tư của GitHub</a></p></div><div class="wrap store-trademarks" id="storeTrademarkNotice"></div></footer>
 <script src="./app/site-languages.js"></script>
@@ -139,7 +138,7 @@ const languageSelect=document.getElementById("languageSelect");
 locale.select(languageSelect,preferred);
 languageSelect.addEventListener("change",()=>{const target=new URL("./lang/"+languageSelect.value+"/",document.baseURI);location.href=target.href;});
 const keys=["featuresTitle","featuresIntro","analysisTitle","analysisText","aiTitle","aiText","simTitle","simText","notice","platformsTitle","platformsText","footerTerms","footerPrivacy","contactLink","languageLabel","accountDeletionLink"];
-keys.forEach((id,i)=>{if(![0,1,2,4,6].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
+keys.forEach((id,i)=>{if(![0,1,2,4,6,8].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
 document.getElementById("stores").setAttribute("aria-label",strings[38]);
 document.querySelector(".wordmark").href="./lang/"+preferred+"/";
 document.getElementById("footerTerms").href="./terms/?lang="+preferred;
@@ -173,6 +172,6 @@ $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pause
 })();
 </script>
 <dialog id="columnist-promo"></dialog>
-<script src="./app/promo-player.js?v=3"></script>
+<script src="./app/promo-player.js?v=4"></script>
 </body>
 </html>

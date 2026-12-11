@@ -117,9 +117,8 @@ html[dir="rtl"] .footer-links .footer-social{direction:ltr;justify-content:flex-
 <h2>اعمل باستخدام بياناتك الخاصة</h2>
 <p>أنشئ أرشيفك الخاص لنتائج اللوتو. أدخل بيانات السحوبات يدويًا، أو استورد ملفات Excel المدعومة، أو استخدم روابط مصادر البيانات المتوافقة. اطلع على نتائج اليانصيب لفترات مختلفة وسجل سحوبات اللوتو الخاص بك في مكان واحد.</p>
 <p>لا تحصر تحليل اللوتو واليانصيب في لعبة محددة. حدد بنفسك بيانات السحوبات التي ترغب في دراستها وإعدادات التحليل الخاصة بك.</p>
-<p>Columnist: Lotto Analytics AI هو تطبيق مستقل لتحليل البيانات والمحاكاة. لا يقدم نتائج سحوبات لوتو محملة مسبقًا؛ فجميع التحليلات تستند إلى البيانات التي يقدمها المستخدم. لا ينظم السحوبات، ولا يقدم خدمات المراهنة، ولا ينشئ أو يشتري أو يبيع تذاكر اليانصيب أو قسائم الرهان.</p>
 </section>
-<p id="notice" class="notice">Columnist: Lotto Analytics AI أداة تحليل وليست خدمة مراهنات. سحوبات اليانصيب عشوائية؛ ولا تضمن النتائج السابقة أو تحليلات الذكاء الاصطناعي النتائج المستقبلية.</p>
+<p id="notice" class="notice">Columnist: Lotto Analytics AI هو تطبيق مستقل لتحليل البيانات والمحاكاة. لا يقدم نتائج سحوبات لوتو محملة مسبقًا؛ فجميع التحليلات تستند إلى البيانات التي يقدمها المستخدم. لا ينظم السحوبات، ولا يقدم خدمات المراهنة، ولا ينشئ أو يشتري أو يبيع تذاكر اليانصيب أو قسائم الرهان. سحوبات اليانصيب عشوائية؛ ولا تضمن النتائج السابقة أو تحليلات الذكاء الاصطناعي النتائج المستقبلية.</p>
 </main>
 <footer><div class="wrap footer-row"><div class="footer-brand"><img src="./Media/columnist-developer.png" width="60" height="60" alt="Columnist App" loading="lazy"><div class="footer-brand-copy"><div class="footer-brand-name" dir="ltr">Columnist App™</div><div class="footer-brand-product" id="footerBrandProduct" dir="ltr">© 2026 Columnist: Lotto Analytics AI</div><div class="footer-copyright" id="footerCopyright">تم تطويره وتقديمه بواسطة Columnist App. جميع الحقوق محفوظة.</div></div></div><div class="footer-links"><div class="legal footer-social" dir="ltr"><a href="https://www.facebook.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Facebook</a><a href="https://www.instagram.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Instagram</a><a href="https://www.threads.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Threads</a><a href="https://www.tiktok.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">TikTok</a><a href="https://x.com/columnist_app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">X</a><a href="https://www.youtube.com/@ColumnistApp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube</a></div><div class="legal"><a id="footerTerms" href="./terms/?lang=ar">شروط الاستخدام</a><a id="footerPrivacy" href="./privacy/?lang=ar">سياسة الخصوصية</a><a id="contactLink" href="mailto:columnist.app@gmail.com">اتصل بنا</a><a id="accountDeletionLink" href="./users/?lang=ar">حذف الحساب</a></div></div></div><div class="wrap website-privacy" aria-labelledby="websitePrivacyTitle"><h2 id="websitePrivacyTitle">خصوصية الموقع الإلكتروني</h2><p><span id="websitePrivacyText">لا يستخدم هذا الموقع ملفات تعريف الارتباط أو تتبع الزوار أو أدوات التحليلات. يسجل مزود الاستضافة GitHub Pages عناوين IP لأغراض أمنية.</span> <a id="websitePrivacyLink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">بيان خصوصية GitHub</a></p></div><div class="wrap store-trademarks" id="storeTrademarkNotice"></div></footer>
 <script src="./app/site-languages.js"></script>
@@ -139,7 +138,7 @@ const languageSelect=document.getElementById("languageSelect");
 locale.select(languageSelect,preferred);
 languageSelect.addEventListener("change",()=>{const target=new URL("./lang/"+languageSelect.value+"/",document.baseURI);location.href=target.href;});
 const keys=["featuresTitle","featuresIntro","analysisTitle","analysisText","aiTitle","aiText","simTitle","simText","notice","platformsTitle","platformsText","footerTerms","footerPrivacy","contactLink","languageLabel","accountDeletionLink"];
-keys.forEach((id,i)=>{if(![0,1,2,4,6].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
+keys.forEach((id,i)=>{if(![0,1,2,4,6,8].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
 document.getElementById("stores").setAttribute("aria-label",strings[38]);
 document.querySelector(".wordmark").href="./lang/"+preferred+"/";
 document.getElementById("footerTerms").href="./terms/?lang="+preferred;
@@ -173,6 +172,6 @@ $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pause
 })();
 </script>
 <dialog id="columnist-promo"></dialog>
-<script src="./app/promo-player.js?v=3"></script>
+<script src="./app/promo-player.js?v=4"></script>
 </body>
 </html>

@@ -23,9 +23,9 @@ function render(c,isLegacy=false){
  s=s.replace(/(<script type="application\/ld\+json" id="homeStructuredData">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+JSON.stringify(sd).replace(/</g,"\\u003c")+b);
  const fill=(id,value)=>{const re=new RegExp(`(<([a-z][a-z0-9]*)\\b[^>]*\\bid="${id}"[^>]*>)[\\s\\S]*?(<\\/\\2>)`);if(!re.test(s))throw Error("Missing "+id);s=s.replace(re,(_,a,tag,b)=>a+esc(value.replaceAll("{app}",app))+b)};
  const keys=["featuresTitle","featuresIntro","analysisTitle","analysisText","aiTitle","aiText","simTitle","simText","notice","platformsTitle","platformsText","footerTerms","footerPrivacy","contactLink","languageLabel","accountDeletionLink"];
- keys.forEach((id,i)=>fill(id,({0:title,1:p[0],2:d.cards[0],4:d.cards[1],6:d.cards[2]})[i]||strings[i]));
+ keys.forEach((id,i)=>fill(id,({0:title,1:p[0],2:d.cards[0],4:d.cards[1],6:d.cards[2],8:p.at(-1)+(/^(ja-jp|zh-hans|zh-hant)$/.test(c)?"":" ")+(c==="th"?strings[8].slice(strings[8].indexOf("การออกรางวัลลอตเตอรี่")):strings[8].slice(strings[8].search(/[.。।]/)+1)).trim()})[i]||strings[i]));
  fill("footerCopyright",footerMap[c]);["websitePrivacyTitle","websitePrivacyText","websitePrivacyLink"].forEach((id,i)=>fill(id,privacyMap[c][i]));
- const content=p.slice(1).map((v,i)=>[0,2,5,8].includes(i)?`<h2${i===0?' id="asoHeading"':""}>${esc(v)}</h2>`:`<p>${esc(v)}</p>`).join("\n");
+ const content=p.slice(1,-1).map((v,i)=>[0,2,5,8].includes(i)?`<h2${i===0?' id="asoHeading"':""}>${esc(v)}</h2>`:`<p>${esc(v)}</p>`).join("\n");
  s=s.replace(/<section class="aso-details" id="asoDetails" aria-labelledby="asoHeading"><\/section>/,()=>`<section class="aso-details" id="asoDetails" aria-labelledby="asoHeading">\n${content}\n</section>`);
  s=s.replace("<!-- HOME-LANGUAGE-OPTIONS -->",catalog.map(([code,label])=>`<option value="${code}" lang="${tags[code]||code}"${code===c?" selected":""}>${esc(label)}</option>`).join(""));
  s=s.replace("<!-- HOME-LANGUAGE-LINKS -->",catalog.map(([code,label])=>`<a href="${url(code)}" lang="${tags[code]||code}" hreflang="${tags[code]||code}">${esc(label)}</a>`).join(" "));

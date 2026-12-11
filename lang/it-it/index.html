@@ -117,9 +117,8 @@ html[dir="rtl"] .footer-links .footer-social{direction:ltr;justify-content:flex-
 <h2>Lavora con i tuoi dati</h2>
 <p>Crea il tuo archivio dei risultati del lotto. Inserisci manualmente i dati delle estrazioni, importa file Excel supportati o utilizza collegamenti a fonti di dati compatibili. Consulta i risultati delle lotterie di periodi diversi e il tuo storico delle estrazioni del lotto in un unico posto.</p>
 <p>Non limitare la tua analisi del lotto e delle lotterie a un gioco specifico. Scegli i dati delle estrazioni che desideri esaminare e definisci le tue impostazioni di analisi.</p>
-<p>Columnist: Lotto Analytics AI è un’app indipendente di analisi dei dati e simulazione. Non fornisce risultati delle estrazioni del lotto precaricati; tutte le analisi si basano sui dati forniti dall’utente. Non organizza estrazioni, non offre servizi di scommesse e non genera, acquista o vende biglietti della lotteria o schedine.</p>
 </section>
-<p id="notice" class="notice">Columnist: Lotto Analytics AI è uno strumento di analisi, non un servizio di scommesse. Le estrazioni del lotto sono casuali; i risultati passati e le analisi dell'IA non garantiscono risultati futuri.</p>
+<p id="notice" class="notice">Columnist: Lotto Analytics AI è un’app indipendente di analisi dei dati e simulazione. Non fornisce risultati delle estrazioni del lotto precaricati; tutte le analisi si basano sui dati forniti dall’utente. Non organizza estrazioni, non offre servizi di scommesse e non genera, acquista o vende biglietti della lotteria o schedine. Le estrazioni del lotto sono casuali; i risultati passati e le analisi dell'IA non garantiscono risultati futuri.</p>
 </main>
 <footer><div class="wrap footer-row"><div class="footer-brand"><img src="./Media/columnist-developer.png" width="60" height="60" alt="Columnist App" loading="lazy"><div class="footer-brand-copy"><div class="footer-brand-name" dir="ltr">Columnist App™</div><div class="footer-brand-product" id="footerBrandProduct" dir="ltr">© 2026 Columnist: Lotto Analytics AI</div><div class="footer-copyright" id="footerCopyright">Sviluppato e fornito da Columnist App. Tutti i diritti riservati.</div></div></div><div class="footer-links"><div class="legal footer-social" dir="ltr"><a href="https://www.facebook.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Facebook</a><a href="https://www.instagram.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Instagram</a><a href="https://www.threads.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Threads</a><a href="https://www.tiktok.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">TikTok</a><a href="https://x.com/columnist_app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">X</a><a href="https://www.youtube.com/@ColumnistApp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube</a></div><div class="legal"><a id="footerTerms" href="./terms/?lang=it-it">Condizioni d'uso</a><a id="footerPrivacy" href="./privacy/?lang=it-it">Informativa sulla privacy</a><a id="contactLink" href="mailto:columnist.app@gmail.com">Contattaci</a><a id="accountDeletionLink" href="./users/?lang=it-it">Eliminazione account</a></div></div></div><div class="wrap website-privacy" aria-labelledby="websitePrivacyTitle"><h2 id="websitePrivacyTitle">Privacy del sito web</h2><p><span id="websitePrivacyText">Questo sito non utilizza cookie, strumenti di tracciamento dei visitatori o di analisi. Il fornitore di hosting GitHub Pages registra gli indirizzi IP per finalità di sicurezza.</span> <a id="websitePrivacyLink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Informativa sulla privacy di GitHub</a></p></div><div class="wrap store-trademarks" id="storeTrademarkNotice"></div></footer>
 <script src="./app/site-languages.js"></script>
@@ -139,7 +138,7 @@ const languageSelect=document.getElementById("languageSelect");
 locale.select(languageSelect,preferred);
 languageSelect.addEventListener("change",()=>{const target=new URL("./lang/"+languageSelect.value+"/",document.baseURI);location.href=target.href;});
 const keys=["featuresTitle","featuresIntro","analysisTitle","analysisText","aiTitle","aiText","simTitle","simText","notice","platformsTitle","platformsText","footerTerms","footerPrivacy","contactLink","languageLabel","accountDeletionLink"];
-keys.forEach((id,i)=>{if(![0,1,2,4,6].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
+keys.forEach((id,i)=>{if(![0,1,2,4,6,8].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
 document.getElementById("stores").setAttribute("aria-label",strings[38]);
 document.querySelector(".wordmark").href="./lang/"+preferred+"/";
 document.getElementById("footerTerms").href="./terms/?lang="+preferred;
@@ -173,6 +172,6 @@ $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pause
 })();
 </script>
 <dialog id="columnist-promo"></dialog>
-<script src="./app/promo-player.js?v=3"></script>
+<script src="./app/promo-player.js?v=4"></script>
 </body>
 </html>

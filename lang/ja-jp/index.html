@@ -117,9 +117,8 @@ html[dir="rtl"] .footer-links .footer-social{direction:ltr;justify-content:flex-
 <h2>自分のデータで分析</h2>
 <p>自分だけのロト結果の記録を作成しましょう。抽選データを手入力するか、対応するExcelファイルをインポートするか、互換性のあるデータソースのリンクを使用できます。異なる期間の宝くじ結果と自分のロト抽選履歴を一か所で確認できます。</p>
 <p>ロト・宝くじ分析を特定のゲームに限定する必要はありません。調べたい抽選データや分析設定を自分で指定できます。</p>
-<p>Columnist: Lotto Analytics AIは、独立したデータ分析・シミュレーションアプリです。ロトの抽選結果はあらかじめ収録されておらず、すべての分析はユーザーが提供するデータに基づきます。抽選の実施や賭けサービスの提供、宝くじ券や投票券の作成・購入・販売は行いません。</p>
 </section>
-<p id="notice" class="notice">Columnist: Lotto Analytics AI は分析ツールであり、賭博サービスではありません。ロトの抽せんはランダムであり、過去の結果やAI分析は将来の結果を保証しません。</p>
+<p id="notice" class="notice">Columnist: Lotto Analytics AIは、独立したデータ分析・シミュレーションアプリです。ロトの抽選結果はあらかじめ収録されておらず、すべての分析はユーザーが提供するデータに基づきます。抽選の実施や賭けサービスの提供、宝くじ券や投票券の作成・購入・販売は行いません。ロトの抽せんはランダムであり、過去の結果やAI分析は将来の結果を保証しません。</p>
 </main>
 <footer><div class="wrap footer-row"><div class="footer-brand"><img src="./Media/columnist-developer.png" width="60" height="60" alt="Columnist App" loading="lazy"><div class="footer-brand-copy"><div class="footer-brand-name" dir="ltr">Columnist App™</div><div class="footer-brand-product" id="footerBrandProduct" dir="ltr">© 2026 Columnist: Lotto Analytics AI</div><div class="footer-copyright" id="footerCopyright">Columnist App により開発・提供されています。 すべての権利を留保します。</div></div></div><div class="footer-links"><div class="legal footer-social" dir="ltr"><a href="https://www.facebook.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Facebook</a><a href="https://www.instagram.com/columnistapp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Instagram</a><a href="https://www.threads.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Threads</a><a href="https://www.tiktok.com/@columnistapp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">TikTok</a><a href="https://x.com/columnist_app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">X</a><a href="https://www.youtube.com/@ColumnistApp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube</a></div><div class="legal"><a id="footerTerms" href="./terms/?lang=ja-jp">利用規約</a><a id="footerPrivacy" href="./privacy/?lang=ja-jp">プライバシーポリシー</a><a id="contactLink" href="mailto:columnist.app@gmail.com">お問い合わせ</a><a id="accountDeletionLink" href="./users/?lang=ja-jp">アカウント削除</a></div></div></div><div class="wrap website-privacy" aria-labelledby="websitePrivacyTitle"><h2 id="websitePrivacyTitle">ウェブサイトのプライバシー</h2><p><span id="websitePrivacyText">このウェブサイトでは Cookie、訪問者の追跡、アクセス解析ツールを使用していません。ホスティング提供元の GitHub Pages はセキュリティ目的で IP アドレスを記録します。</span> <a id="websitePrivacyLink" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub プライバシー ステートメント</a></p></div><div class="wrap store-trademarks" id="storeTrademarkNotice"></div></footer>
 <script src="./app/site-languages.js"></script>
@@ -139,7 +138,7 @@ const languageSelect=document.getElementById("languageSelect");
 locale.select(languageSelect,preferred);
 languageSelect.addEventListener("change",()=>{const target=new URL("./lang/"+languageSelect.value+"/",document.baseURI);location.href=target.href;});
 const keys=["featuresTitle","featuresIntro","analysisTitle","analysisText","aiTitle","aiText","simTitle","simText","notice","platformsTitle","platformsText","footerTerms","footerPrivacy","contactLink","languageLabel","accountDeletionLink"];
-keys.forEach((id,i)=>{if(![0,1,2,4,6].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
+keys.forEach((id,i)=>{if(![0,1,2,4,6,8].includes(i))document.getElementById(id).textContent=strings[i].replaceAll("{app}",app);});
 document.getElementById("stores").setAttribute("aria-label",strings[38]);
 document.querySelector(".wordmark").href="./lang/"+preferred+"/";
 document.getElementById("footerTerms").href="./terms/?lang="+preferred;
@@ -173,6 +172,6 @@ $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pause
 })();
 </script>
 <dialog id="columnist-promo"></dialog>
-<script src="./app/promo-player.js?v=3"></script>
+<script src="./app/promo-player.js?v=4"></script>
 </body>
 </html>
