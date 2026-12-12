@@ -19,11 +19,13 @@ th{position:sticky;top:0;background:#122b45;color:#6ed4f5;font-size:12px;letter-
 td:first-child,th:first-child{text-align:left;white-space:nowrap}
 tbody tr:nth-child(even){background:#10243a}tbody tr:last-child td{border-bottom:0}
 footer{padding:14px 4px;color:#8da8bd;font-size:12px}
+.tutorial-language{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 12px;font-size:13px;color:#a9bfd3}.tutorial-language select{font:inherit;max-width:100%;padding:7px 10px;border:1px solid #294963;border-radius:8px;background:#10233a;color:#e8f3ff;cursor:pointer}.tutorial-language[hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
 <header>
+<div class="tutorial-language" id="tutorialLanguagePicker"><label id="tutorialLanguageLabel" for="tutorialLanguage">Language</label><select id="tutorialLanguage"><option value="en-us">English</option></select></div>
 <h1>Sample Lottery — Draw History</h1>
 <p>Historical draw examples for the Columnist tutorial. The table shows one date and six numbers per draw.</p>
 <p class="note">Demonstration dataset only. These are sample records, not official lottery results.</p>
@@ -137,12 +139,16 @@ footer{padding:14px 4px;color:#8da8bd;font-size:12px}
 </div>
 <footer>100 sample draws · Number range 1–36 · Six numbers per draw</footer>
 </main>
-<script src="../../app/site-languages.js"></script>
+<script src="../../app/site-languages.js?v=2"></script>
+<script src="../../app/home-translations.js"></script>
 <script src="../translations.js"></script>
 <script>
 (function(){
 const locale=window.ColumnistLocale,code=locale.resolve(),t=window.ColumnistTutorialText[code];
 locale.apply(code);document.title=t[4];
+const select=document.getElementById("tutorialLanguage"),label=document.getElementById("tutorialLanguageLabel");
+const ui=window.ColumnistHomeText[code]||window.ColumnistHomeText["en-us"];
+label.textContent=ui[14];locale.select(select,code);select.addEventListener("change",()=>locale.navigate(select.value));
 document.querySelector("h1").textContent=t[4];
 document.querySelector("header p").textContent=t[5];
 document.querySelector("header .note").textContent=t[6];

@@ -16,21 +16,28 @@
     .mark{display:block;width:64px;height:64px;margin:0 auto 18px;object-fit:contain}
     .hidden{display:none}
     a{color:var(--cyan);word-break:break-word}
+.tutorial-language{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 12px;font-size:13px;color:#a9bfd3}.tutorial-language select{font:inherit;max-width:100%;padding:7px 10px;border:1px solid #294963;border-radius:8px;background:#10233a;color:#e8f3ff;cursor:pointer}.tutorial-language[hidden]{display:none}
   </style>
 </head>
 <body>
   <main>
     <img class="mark" src="../Media/columnist-app.png" width="64" height="64" alt="" aria-hidden="true">
     <h1>Columnist Tutorial</h1>
+    <div class="tutorial-language" id="tutorialLanguagePicker" hidden><label id="tutorialLanguageLabel" for="tutorialLanguage">Language</label><select id="tutorialLanguage"><option value="en-us">English</option></select></div>
     <p id="status">Opening the official tutorial video…</p>
     <p id="fallback" class="hidden">The tutorial video is being prepared. Please try again later.</p>
   </main>
-  <script src="../app/site-languages.js"></script>
+  <script src="../app/site-languages.js?v=2"></script>
+<script src="../app/home-translations.js"></script>
 <script src="./translations.js"></script>
 <script>
   (async function(){
     const locale=window.ColumnistLocale,code=locale.resolve(),t=window.ColumnistTutorialText[code];
     locale.apply(code);
+    const select=document.getElementById("tutorialLanguage"),label=document.getElementById("tutorialLanguageLabel");
+const ui=window.ColumnistHomeText[code]||window.ColumnistHomeText["en-us"];
+label.textContent=ui[14];locale.select(select,code);select.addEventListener("change",()=>locale.navigate(select.value));
+    const picker=document.getElementById("tutorialLanguagePicker");
     document.title=t[0];document.querySelector("h1").textContent=t[0];
     document.getElementById("status").textContent=t[1];document.getElementById("fallback").textContent=t[2];
     "use strict";
@@ -44,7 +51,7 @@
       var target=String(config.videoUrl||"").trim();
       if(!target){
         status.classList.add("hidden");
-        fallback.classList.remove("hidden");
+        fallback.classList.remove("hidden");picker.hidden=false;
         return;
       }
       var url=new URL(target);
@@ -53,7 +60,7 @@
       window.location.replace(url.href);
     }catch(error){
       status.classList.add("hidden");
-      fallback.classList.remove("hidden");
+      fallback.classList.remove("hidden");picker.hidden=false;
     }
   })();
   </script>
