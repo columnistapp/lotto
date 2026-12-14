@@ -44,9 +44,9 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
   var stores=[
     {id:"ios",href:"https://apps.apple.com/app/id6826434377",name:"App Store for iOS",device:"phone"},
     {id:"macos",href:"https://apps.apple.com/app/id6826434377",name:"Mac App Store",device:"laptop"},
-    {id:"android",href:"https://play.google.com/store/apps/details?id=com.columnist.lottoanalyticsai",name:"Google Play",device:"phone"},
+    {id:"android",href:"https://play.google.com/store/apps/details?id=com.columnist.lottoanalyticsai&utm_source=columnist_website&utm_campaign=website",name:"Google Play",device:"phone"},
     {id:"huawei",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai",name:"HUAWEI AppGallery for Android™",device:"phone"},
-    {id:"windows",href:"https://apps.microsoft.com/detail/9NXHVVZXZLC4",name:"Microsoft Store",device:"desktop"},
+    {id:"windows",href:"https://apps.microsoft.com/detail/9NXHVVZXZLC4?cid=columnist_website",name:"Microsoft Store",device:"desktop"},
     {id:"harmony",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai.next",name:"HUAWEI AppGallery for HarmonyOS",device:"phone"}
   ];
   var shapes={
