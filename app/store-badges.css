@@ -1,0 +1,55 @@
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.store.has-badge {
+  flex: 0 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  text-align: center;
+}
+a.store.has-badge:hover {
+  background: transparent;
+}
+a.store.has-badge:hover,
+a.store.has-badge:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.store-badge {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  flex: none;
+}
+.store.has-badge .store-name {
+  flex: none;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* Keep four stores balanced when a single row no longer fits. */
+.platform-panel, main:has(> .stores) { container-type: inline-size; }
+@container (max-width: 740px) {
+  .stores[data-count="4"] {
+    max-width: 410px;
+    margin-inline: auto;
+  }
+}
+@container (max-width: 375px) {
+  .stores[data-count="4"] { flex-direction: column; }
+}

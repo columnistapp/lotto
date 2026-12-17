@@ -46,8 +46,9 @@
     :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
     @media(max-width:520px){body{padding:16px 12px}main{padding:22px 16px}.stores{grid-template-columns:1fr}.store{min-height:64px}}
     @media(prefers-reduced-motion:reduce){.store{transition:none}}
-    .store-trademarks{margin-top:14px;color:var(--muted);font-size:.72rem;line-height:1.5;text-align:start;overflow-wrap:anywhere}.store-trademarks p{margin:3px 0}.store-trademarks h2{margin:0 0 4px;font-size:.76rem;font-weight:600}.stores[hidden],#platforms[hidden],.store-trademarks[hidden]{display:none!important}.stores{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}.store.has-badge{min-height:84px;flex:0 1 auto;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:14px;background:transparent;border-color:transparent;text-align:center;max-width:100%}.store.has-badge:hover{background:transparent;border-color:transparent}.store-badge{display:block;width:auto;height:40px;max-width:100%;object-fit:contain;flex:none}.store[data-store="android"].has-badge .store-badge{height:56px}.store.has-badge .store-name{flex:none;font-size:.8rem;overflow-wrap:anywhere;max-width:100%}
+    .store-trademarks{margin-top:14px;color:var(--muted);font-size:.72rem;line-height:1.5;text-align:start;overflow-wrap:anywhere}.store-trademarks p{margin:3px 0}.store-trademarks h2{margin:0 0 4px;font-size:.76rem;font-weight:600}.stores[hidden],#platforms[hidden],.store-trademarks[hidden]{display:none!important}
 </style>
+  <link rel="stylesheet" href="./store-badges.css?v=1">
 </head>
 <body>
 <main>
@@ -59,7 +60,7 @@
 
 <script src="./site-languages.js"></script>
 <script src="./home-translations.js"></script>
-<script src="./store-config.js?v=4"></script>
+<script src="./store-config.js?v=5"></script>
 <script>
 (function(){
   "use strict";
@@ -93,6 +94,7 @@
     var detected=stores.find(function(item){return item.id===detectedStore;});
     if(detected){
       var selected=nav.querySelector('[data-store="'+detectedStore+'"]');
+      if(!selected&&detectedStore==="macos") selected=nav.querySelector('[data-store="ios"]');
       if(selected) selected.setAttribute("aria-current","true");
       window.setTimeout(function(){window.location.replace(detected.href);},180);
     }

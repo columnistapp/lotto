@@ -45,8 +45,8 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
     {id:"ios",href:"https://apps.apple.com/app/id6826434377",name:"App Store for iOS",device:"phone"},
     {id:"macos",href:"https://apps.apple.com/app/id6826434377",name:"Mac App Store",device:"laptop"},
     {id:"android",href:"https://play.google.com/store/apps/details?id=com.columnist.lottoanalyticsai&utm_source=columnist_website&utm_campaign=website",name:"Google Play",device:"phone"},
-    {id:"huawei",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai",name:"HUAWEI AppGallery for Android™",device:"phone"},
     {id:"windows",href:"https://apps.microsoft.com/detail/9NXHVVZXZLC4?cid=columnist_website",name:"Microsoft Store",device:"desktop"},
+    {id:"huawei",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai",name:"HUAWEI AppGallery for Android™",device:"phone"},
     {id:"harmony",href:"https://appgallery.cloud.huawei.com/appDetail?pkgName=com.columnist.lottoanalyticsai.next",name:"HUAWEI AppGallery for HarmonyOS",device:"phone"}
   ];
   var shapes={
@@ -287,7 +287,10 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
   }
   function render(nav,strings,lang,notice){
     var config=window.COLUMNIST_STORE_CONFIG||defaults;
-    var active=stores.filter(function(store){return config[store.id]===true;});
+    // iOS and macOS share one listing. Keep both device redirects, but show one link.
+    var active=stores.filter(function(store){
+      return config[store.id]===true && !(store.id==="macos" && config.ios===true);
+    });
     nav.innerHTML="";
     nav.hidden=active.length===0;
     nav.setAttribute("data-count",String(active.length));
@@ -301,7 +304,7 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
       card.href=store.href;
       var asset=badgeFor(store,lang);
       var apple=store.id==="ios"||store.id==="macos";
-      if(apple&&appleBadgeShown)asset=null;
+      if(apple&&config.ios&&config.macos)asset.alt="App Store (iOS, macOS)";
       function addLabel(text){
         var name=document.createElement("span");
         name.className="store-name";name.textContent=text;card.appendChild(name);
@@ -311,7 +314,7 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
         used[store.id]=true;
         card.classList.add("has-badge");
         var img=document.createElement("img");
-        img.className="store-badge";img.alt=asset.alt;img.src=new URL(asset.file,base).href;
+        img.className="store-badge";img.alt=asset.alt;img.src=new URL(asset.file+(store.id==="windows"?"?v=dark1":""),base).href;
         card.appendChild(img);
         // AppGallery uses the same badge for both platforms: distinguish the two destinations only when needed.
         if(config.huawei===true&&config.harmony===true&&(store.id==="huawei"||store.id==="harmony")){
@@ -324,7 +327,6 @@ window.COLUMNIST_STORE_ON_HOLD = Object.freeze({
           addLabel(store.name);
         });
       }else{
-        // Keep the second Apple destination usable without duplicating the Apple badge.
         card.insertAdjacentHTML("beforeend",icon(store));
         addLabel(store.name);
       }
