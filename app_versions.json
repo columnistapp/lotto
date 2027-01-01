@@ -63,7 +63,7 @@
     "android_hms": true,
     "ios": true,
     "macos": true,
-    "windows": true,
+    "windows": false,
     "harmonyos": true
   }
 }
